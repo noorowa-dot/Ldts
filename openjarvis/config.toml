@@ -12,3 +12,8 @@ max_tokens = 1024
 
 [security]
 profile = "personal"
+
+# Never send usage analytics to the OpenJarvis team.
+[analytics]
+enabled = false
+choice_recorded = true

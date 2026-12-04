@@ -14,4 +14,7 @@ jarvis
 - Needs these hosts allowed in the cloud environment: `huggingface.co`,
   `us.aws.cdn.hf.co` (plus PyPI and GitHub, which are allowed by default).
 - Add `/no_think` to a prompt to skip the model's thinking section.
+- Security: OpenJarvis, llama.cpp and the model are pinned to exact versions, the
+  model is checked against its SHA-256, the model server only listens on
+  127.0.0.1, and usage analytics are turned off.
 - Settings live in `config.toml` here; the script copies them to `~/.openjarvis/`.
