@@ -1,0 +1,14 @@
+# OpenJarvis config: local Qwen3 1.7B served by llama.cpp (no API key needed).
+[engine]
+default = "llamacpp"
+
+[engine.llamacpp]
+host = "http://localhost:8080"
+
+[intelligence]
+default_model = "qwen3-1.7b"
+preferred_engine = "llamacpp"
+max_tokens = 1024
+
+[security]
+profile = "personal"
