@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a personal operating board, dense and calm
+   IDEA an architect's project wall: one pinned "do next" sheet, then a drawer of project sheets
+   PICTURE the Do-next list itself, the top action highlighted in safety yellow
+   COLOUR white / black ink, concrete planes, safety yellow on the focus row; night #1a1a19
+   TYPE Hanken Grotesk 600 titles + Hanken Grotesk text
+   LAYOUT laptop: title + capture across, Do next (2/3) beside Inbox (1/3), project grid below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#efefea);--mute:light-dark(#5c5c58,#a3a39c);--plane:light-dark(#d8d8d4,#2a2a28);--soft:light-dark(#efefec,#232321);--line:light-dark(#c4c4bf,#3a3a37);--yel:#ffe600;--onyel:#111110;--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:22px}
+h3{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--bg);border-radius:6px;min-height:40px;padding:0 14px;font-weight:500}
+button:hover{background:var(--soft)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{opacity:.88}
+button.ghost{border-color:transparent;background:none;color:var(--mute);padding:0 8px}
+button.ghost:hover{color:var(--ink);background:var(--soft)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input[type=text],input[type=url],input[type=date],input[type=search],select,textarea{font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 10px;min-height:42px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:end;border-bottom:1px solid var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;color:var(--mute)}
+.stats b{color:var(--ink);font-size:22px;font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+.cap{display:flex;gap:8px}
+.cap input{min-height:48px;border-color:var(--ink)}
+.cap button{min-height:48px}
+.caphint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sechead p{margin:0;color:var(--mute);font-size:14px}
+.next{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.nx{display:grid;grid-template-columns:44px minmax(0,9em) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 10px 12px 4px;border-bottom:1px solid var(--line)}
+.nx.focus{background:var(--yel);color:var(--onyel);border-bottom-color:var(--onyel)}
+.nx.focus .pj,.nx.focus .due{color:var(--onyel)}
+.pj{font-weight:600;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.nx .t{font-size:18px;font-weight:500}
+.nx.focus .t{font-size:clamp(19px,2.2vw,24px);font-weight:600}
+.due{font-size:14px;color:var(--mute);white-space:nowrap}
+.due.late{color:var(--red);font-weight:600}
+.nx.focus .due.late{color:var(--onyel);text-decoration:underline}
+.ck{appearance:none;width:26px;height:26px;border:2px solid currentColor;border-radius:5px;margin:9px;cursor:pointer;background:transparent;display:grid;place-items:center}
+.ck:checked::after{content:"";width:12px;height:7px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.inbox{background:var(--plane);border-radius:8px;padding:18px}
+.inbox ul{list-style:none;margin:0;padding:0}
+.ib{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.ib p{margin:0 0 8px;overflow-wrap:anywhere}
+.ib .row{display:flex;gap:6px}
+.ib select{min-height:40px;padding:4px 8px;flex:1}
+.empty{color:var(--mute);font-size:15px;padding:14px 0;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-color:var(--line);border-radius:20px;min-height:38px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip span{opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 320px;justify-content:flex-end}
+.tools input{flex:1 1 180px}
+.tools input{width:min(240px,100%);min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.done{opacity:.7}
+.ch{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.st{font-size:13px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.st.active{background:var(--ink);color:var(--bg)}
+.goal{margin:0;font-size:15px}
+.meter{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.prog{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.acts{list-style:none;margin:0;padding:0}
+.act{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px;border-top:1px solid var(--soft)}
+.act .ck{width:22px;height:22px;margin:11px}
+.act.is-done .tx{text-decoration:line-through;color:var(--mute)}
+.act.first .tx{font-weight:600}
+.act.first .tx::before{content:"Next";font-size:12px;font-weight:700;background:var(--yel);color:var(--onyel);border-radius:3px;padding:1px 6px;margin-right:8px;vertical-align:2px}
+.act .ab{display:flex;align-items:center;gap:2px}
+.act .ab button{min-height:36px;padding:0 6px;font-size:13px}
+.tx{overflow-wrap:anywhere;font-size:15px}
+.tx small{color:var(--mute);margin-left:6px;white-space:nowrap}
+.add{display:flex;gap:6px;flex-wrap:wrap}
+.add input[type=text]{min-height:40px;flex:1 1 100%}
+.add input[type=date]{min-height:40px;flex:1}
+.notes{font-size:14px;color:var(--mute);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lnk{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.showdone{font-size:13px;min-height:32px}
+dialog{border:1px solid var(--ink);border-radius:10px;padding:22px;width:min(520px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.fl{display:grid;gap:12px}
+.fl label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlgb{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:8px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+.toast.on{display:flex}
+.toast button{background:var(--yel);color:var(--onyel);border:0;min-height:36px}
+.foot{color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+.foot b{color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.nx,.act{transition:background .2s}}
+@media(max-width:860px){.top,.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nx{grid-template-columns:44px minmax(0,1fr) auto}.nx .pj{grid-column:2/4;grid-row:1}.nx .t{grid-column:2/3}.nx .ck{grid-row:1/3}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Second brain</h1>
+    <div class="stats" id="stats"></div>
+  </div>
+  <form id="capf">
+    <div class="cap"><input type="text" id="cap" placeholder="Capture a thought, task or idea" autocomplete="off" aria-label="Quick capture"><button class="pri" type="submit">Capture</button></div>
+    <p class="caphint">Lands in the inbox. Sort it into a project when you have a minute.</p>
+  </form>
+</div></header>
+
+<main class="band" style="padding-top:28px"><div class="wrap main">
+  <section aria-labelledby="h-next">
+    <div class="sechead"><h2 id="h-next">Do next</h2><p>The next open action of every active project, dated ones first</p></div>
+    <ul class="next" id="next"></ul>
+  </section>
+  <aside class="inbox" aria-labelledby="h-in">
+    <div class="sechead"><h2 id="h-in">Inbox</h2><p id="incount"></p></div>
+    <ul id="inbox"></ul>
+  </aside>
+</div></main>
+
+<section class="band" style="padding-top:8px" aria-labelledby="h-pj"><div class="wrap">
+  <div class="sechead"><h2 id="h-pj">Projects</h2></div>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <div class="tools"><input type="search" id="q" placeholder="Search projects and actions" aria-label="Search"><button class="pri" id="newp" type="button">New project</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap foot" style="padding-top:16px">
+  <span id="sync">Loading your projects…</span>
+  <span>Ask Claude to add projects or actions here any time.</span>
+</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="pf" class="fl">
+  <h2 id="dlgt">Project</h2>
+  <label>Name<input type="text" id="f-name" required></label>
+  <div class="two">
+    <label>Area<input type="text" id="f-area" placeholder="Business, Career, Personal…" list="areas"></label>
+    <label>Status<select id="f-status"><option value="active">Active</option><option value="waiting">Waiting</option><option value="someday">Someday</option><option value="done">Done</option></select></label>
+  </div>
+  <label>Goal: what does done look like?<input type="text" id="f-goal"></label>
+  <label>Link<input type="url" id="f-link" placeholder="https://…"></label>
+  <label>Notes<textarea id="f-notes"></textarea></label>
+  <div class="dlgb"><button type="button" class="ghost" id="f-del">Delete project</button><span style="display:flex;gap:8px"><button type="button" id="f-cancel">Cancel</button><button class="pri" type="submit" id="f-save">Save</button></span></div>
+</form></dialog>
+<datalist id="areas"></datalist>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const STATUS={active:'Active',waiting:'Waiting',someday:'Someday',done:'Done'};
+const LS='second-brain-v1';
+let S={projects:[],inbox:[]};
+let filter='active',query='',openDone={},undoFn=null,editing=null,tt=null;
+let db=null,ref=null,dirty=false,writing=false,loaded=false,remoteOk=false;
+
+const clean=d=>({
+  projects:Array.isArray(d?.projects)?d.projects.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||'Untitled'),area:String(p.area||''),status:STATUS[p.status]?p.status:'active',goal:String(p.goal||''),link:String(p.link||''),notes:String(p.notes||''),created:Number(p.created)||Date.now(),actions:Array.isArray(p.actions)?p.actions.filter(a=>a&&a.id).map(a=>({id:String(a.id),text:String(a.text||''),done:!!a.done,due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',doneAt:Number(a.doneAt)||0})):[]})):[],
+  inbox:Array.isArray(d?.inbox)?d.inbox.filter(i=>i&&i.id).map(i=>({id:String(i.id),text:String(i.text||''),ts:Number(i.ts)||0})):[]
+});
+try{const c=localStorage.getItem(LS);if(c)S=clean(JSON.parse(c))}catch(e){}
+
+const dueLabel=s=>{if(!s)return'';const t=pd(today()),d=pd(s),n=Math.round((d-t)/864e5);
+  if(n<0)return{t:n===-1?'Yesterday':Math.abs(n)+' days late',late:true};
+  if(n===0)return{t:'Today',late:true};if(n===1)return{t:'Tomorrow'};
+  if(n<7)return{t:d.toLocaleDateString(undefined,{weekday:'short'})};
+  return{t:d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}};
+const nextOf=p=>p.actions.find(a=>!a.done);
+
+function render(){
+  const act=S.projects.filter(p=>p.status==='active');
+  const open=S.projects.filter(p=>p.status!=='done').reduce((n,p)=>n+p.actions.filter(a=>!a.done).length,0);
+  const wk=Date.now()-7*864e5;
+  const doneWk=S.projects.reduce((n,p)=>n+p.actions.filter(a=>a.done&&a.doneAt>wk).length,0);
+  const late=S.projects.filter(p=>p.status!=='done').reduce((n,p)=>n+p.actions.filter(a=>!a.done&&a.due&&a.due<=today()).length,0);
+  $('stats').innerHTML=`<span><b>${act.length}</b>active projects</span><span><b>${open}</b>open actions</span><span><b>${late}</b>due or late</span><span><b>${doneWk}</b>done this week</span>`;
+
+  // Do next: one per active project, plus any other dated action due within 3 days
+  const rows=[];const soon=new Date(pd(today()).getTime()+3*864e5);
+  for(const p of act){p.actions.forEach((a,i)=>{if(a.done)return;const first=a===nextOf(p);if(first||(a.due&&pd(a.due)<=soon))rows.push({p,a})})}
+  for(const p of S.projects.filter(p=>p.status==='waiting'))p.actions.forEach(a=>{if(!a.done&&a.due&&pd(a.due)<=soon)rows.push({p,a})});
+  rows.sort((x,y)=>(x.a.due||'9999')<(y.a.due||'9999')?-1:(x.a.due||'9999')>(y.a.due||'9999')?1:0);
+  $('next').innerHTML=rows.length?rows.map((r,i)=>{const d=dueLabel(r.a.due);return`<li class="nx${i===0?' focus':''}"><input type="checkbox" class="ck" data-done="${esc(r.p.id)}|${esc(r.a.id)}" aria-label="Mark done: ${esc(r.a.text)}"><span class="pj">${esc(r.p.name)}</span><span class="t">${esc(r.a.text)}</span><span class="due${d&&d.late?' late':''}">${d?esc(d.t):''}</span></li>`}).join('')
+    :`<li class="empty">${S.projects.length?'Nothing queued. Add a next action to an active project below.':'No projects yet. Start with “New project” below, or capture a thought above.'}</li>`;
+
+  // Inbox
+  const opts=S.projects.filter(p=>p.status!=='done').map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('incount').textContent=S.inbox.length?S.inbox.length+' to sort':'';
+  $('inbox').innerHTML=S.inbox.length?S.inbox.map(i=>`<li class="ib"><p>${esc(i.text)}</p><div class="row"><select data-ibsel="${esc(i.id)}" aria-label="Move to project"><option value="">Move to project…</option>${opts}<option value="__new">New project from this</option></select><button class="ghost" type="button" data-ibdel="${esc(i.id)}" aria-label="Delete">Delete</button></div></li>`).join('')
+    :'<li class="empty">Inbox zero. Anything you capture shows up here.</li>';
+
+  // Chips
+  const cnt=k=>k==='all'?S.projects.length:S.projects.filter(p=>p.status===k).length;
+  $('chips').innerHTML=['active','waiting','someday','done','all'].map(k=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${filter===k}">${k==='all'?'All':STATUS[k]}<span>${cnt(k)}</span></button>`).join('');
+
+  // Areas list
+  $('areas').innerHTML=[...new Set(S.projects.map(p=>p.area).filter(Boolean))].map(a=>`<option value="${esc(a)}">`).join('');
+
+  // Grid
+  const q=query.trim().toLowerCase();
+  const list=S.projects.filter(p=>(filter==='all'||p.status===filter)&&(!q||[p.name,p.area,p.goal,p.notes,...p.actions.map(a=>a.text)].join(' ').toLowerCase().includes(q)));
+  $('grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${q?'No project matches “'+esc(query)+'”.':'No '+(filter==='all'?'':STATUS[filter].toLowerCase()+' ')+'projects.'}</p>`;
+}
+
+function card(p){
+  const tot=p.actions.length,dn=p.actions.filter(a=>a.done).length,pc=tot?Math.round(dn/tot*100):0;
+  const nx=nextOf(p);const show=openDone[p.id];
+  const acts=p.actions.filter(a=>show||!a.done);
+  const link=/^https:\/\//i.test(p.link)?`<a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">Open project link</a>`:'';
+  return`<article class="card${p.status==='done'?' done':''}">
+  <div class="ch"><div><h3>${esc(p.name)}</h3><div class="meta" style="margin-top:6px"><span class="st ${p.status}">${STATUS[p.status]}</span>${p.area?`<span>${esc(p.area)}</span>`:''}</div></div><button class="ghost" type="button" data-edit="${esc(p.id)}">Edit</button></div>
+  ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}
+  <div><div class="meter"><i style="width:${pc}%"></i></div><div class="prog"><span>${dn} of ${tot} done</span><span>${pc}%</span></div></div>
+  <ul class="acts">${acts.map(a=>{const d=dueLabel(a.due);return`<li class="act${a.done?' is-done':''}${a===nx?' first':''}"><input type="checkbox" class="ck" ${a.done?'checked':''} data-done="${esc(p.id)}|${esc(a.id)}" aria-label="Done: ${esc(a.text)}"><span class="tx">${esc(a.text)}${d?`<small class="${d.late&&!a.done?'due late':''}">${esc(d.t)}</small>`:''}</span><span class="ab">${!a.done&&a!==nx?`<button class="ghost" type="button" data-top="${esc(p.id)}|${esc(a.id)}" title="Make this the next action">Next</button>`:''}<button class="ghost" type="button" data-adel="${esc(p.id)}|${esc(a.id)}" aria-label="Delete action">✕</button></span></li>`}).join('')||'<li class="empty" style="padding:6px 0">No open actions. What is the very next step?</li>'}</ul>
+  ${dn?`<button class="ghost showdone" type="button" data-sd="${esc(p.id)}">${show?'Hide':'Show'} ${dn} done</button>`:''}
+  <form class="add" data-add="${esc(p.id)}"><input type="text" name="t" placeholder="Add next action" aria-label="New action for ${esc(p.name)}" autocomplete="off"><input type="date" name="d" aria-label="Due date"><button type="submit">Add</button></form>
+  ${p.notes?`<p class="notes">${esc(p.notes)}</p>`:''}${link}
+  </article>`;
+}
+
+const P=id=>S.projects.find(p=>p.id===id);
+function commit(msg,undo){render();save();if(msg)toast(msg,undo)}
+function toast(msg,undo){$('tmsg').textContent=msg;undoFn=undo||null;$('tundo').style.display=undo?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+const snap=()=>JSON.parse(JSON.stringify(S));
+$('tundo').addEventListener('click',()=>{if(undoFn){S=undoFn;undoFn=null;commit()}$('toast').classList.remove('on')});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.done){const[pid,aid]=t.dataset.done.split('|');const p=P(pid);const a=p&&p.actions.find(x=>x.id===aid);if(!a)return;const b=snap();a.done=t.checked;a.doneAt=t.checked?Date.now():0;
+    const left=p.actions.filter(x=>!x.done).length;commit(t.checked?(left?'Done. Next up: '+nextOf(p).text:'Done. '+p.name+' has no open actions left.'):'Reopened',b)}
+  if(t.dataset.ibsel){const i=S.inbox.find(x=>x.id===t.dataset.ibsel);if(!i||!t.value)return;const b=snap();
+    if(t.value==='__new'){S.projects.unshift({id:uid(),name:i.text.slice(0,80),area:'',status:'active',goal:'',link:'',notes:'',created:Date.now(),actions:[]});filter='active';}
+    else{const p=P(t.value);p.actions.push({id:uid(),text:i.text,done:false,due:'',doneAt:0})}
+    S.inbox=S.inbox.filter(x=>x!==i);commit('Moved out of the inbox',b)}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.f){filter=d.f;render()}
+  else if(d.edit)openDlg(d.edit);
+  else if(d.sd){openDone[d.sd]=!openDone[d.sd];render()}
+  else if(d.top){const[pid,aid]=d.top.split('|');const p=P(pid);const i=p.actions.findIndex(a=>a.id===aid);const[a]=p.actions.splice(i,1);p.actions.unshift(a);commit()}
+  else if(d.adel){const[pid,aid]=d.adel.split('|');const b=snap();const p=P(pid);p.actions=p.actions.filter(a=>a.id!==aid);commit('Action deleted',b)}
+  else if(d.ibdel){const b=snap();S.inbox=S.inbox.filter(x=>x.id!==d.ibdel);commit('Removed from inbox',b)}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!f.dataset.add)return;e.preventDefault();const p=P(f.dataset.add);const v=f.t.value.trim();if(!p||!v)return;
+  p.actions.push({id:uid(),text:v,done:false,due:f.d.value||'',doneAt:0});commit();
+  const nf=document.querySelector(`form[data-add="${CSS.escape(p.id)}"] input[name=t]`);if(nf)nf.focus();
+});
+$('capf').addEventListener('submit',e=>{e.preventDefault();const v=$('cap').value.trim();if(!v)return;S.inbox.unshift({id:uid(),text:v,ts:Date.now()});$('cap').value='';commit('Captured to inbox')});
+$('q').addEventListener('input',e=>{query=e.target.value;render()});
+
+// Project dialog
+const dlg=$('dlg');
+function openDlg(id){editing=id||null;const p=id?P(id):{name:'',area:'',status:'active',goal:'',link:'',notes:''};
+  $('dlgt').textContent=id?'Edit project':'New project';$('f-del').style.visibility=id?'visible':'hidden';
+  $('f-name').value=p.name;$('f-area').value=p.area;$('f-status').value=p.status;$('f-goal').value=p.goal;$('f-link').value=p.link;$('f-notes').value=p.notes;
+  dlg.showModal();$('f-name').focus()}
+$('newp').addEventListener('click',()=>openDlg());
+$('f-cancel').addEventListener('click',()=>dlg.close());
+$('f-del').addEventListener('click',()=>{const p=P(editing);if(!p)return;const b=snap();S.projects=S.projects.filter(x=>x!==p);dlg.close();commit('Deleted '+p.name,b)});
+$('pf').addEventListener('submit',e=>{e.preventDefault();const name=$('f-name').value.trim();if(!name)return;
+  const v={name,area:$('f-area').value.trim(),status:$('f-status').value,goal:$('f-goal').value.trim(),link:$('f-link').value.trim(),notes:$('f-notes').value.trim()};
+  if(editing)Object.assign(P(editing),v);else{S.projects.unshift({id:uid(),created:Date.now(),actions:[],...v});filter=v.status}
+  dlg.close();commit(editing?'Saved':'Project added')});
+
+// Persistence: account database when available, this browser otherwise
+let wt=null;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!ref)return;dirty=true;clearTimeout(wt);wt=setTimeout(flush,600)}
+async function flush(){if(!ref||writing)return;if(!dirty)return;writing=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));setSync(true)}catch(e){setSync(false,e&&e.code==='quota_exceeded'?'Storage is full. Delete some old projects.':'Could not save to your account; kept in this browser.')}
+  writing=false;if(dirty)flush()}
+function setSync(ok,msg){$('sync').innerHTML=ok?'<b>Saved to your account.</b> Synced across your devices.':esc(msg||'Saved in this browser only.')}
+render();
+(async()=>{
+  try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){setSync(false,'Saved in this browser only.');return}
+  ref=db.doc('brain/main');
+  const timer=setTimeout(()=>{if(!remoteOk)setSync(false,'Can’t reach your account yet; showing the copy in this browser.')},10000);
+  ref.onSnapshot(s=>{
+    if(s.metadata.hasPendingWrites||dirty||writing)return;
+    if(s.exists){S=clean(s.data());try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}
+    else if(!s.metadata.fromCache&&!loaded&&(S.projects.length||S.inbox.length)){dirty=true;flush()}
+    loaded=true;if(!s.metadata.fromCache){remoteOk=true;clearTimeout(timer);setSync(true)}
+  },err=>{clearTimeout(timer);ref=null;setSync(false,'Saved in this browser only.')});
+})();
+}
+</script>
+</body>
+</html>
