@@ -141,9 +141,130 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 @media(prefers-reduced-motion:no-preference){.nx,.act{transition:background .2s}.dot.on{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.35}}}
 @media(max-width:860px){.top,.main,.sg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nx{grid-template-columns:44px minmax(0,1fr) auto}.nx .pj{grid-column:2/4;grid-row:1}.nx .t{grid-column:2/3}.nx .ck{grid-row:1/3}.two{grid-template-columns:1fr}}
+/* Views: Overview, Planner (the climb to £1M), Stack & security (a wiring diagram of every connector, plugin and model) */
+.tabs{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;align-items:center;gap:6px;min-height:56px;overflow-x:auto;scrollbar-width:none}
+.tabs b{font-weight:700;margin-right:14px;white-space:nowrap}
+.tabs a{flex:none;padding:9px 12px;border-radius:6px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.tabs a:hover{color:var(--ink);background:var(--soft)}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--plane)}
+[data-view][hidden]{display:none!important}
+.stats a{color:inherit}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:22px}
+.lede{margin:10px 0 0;font-size:clamp(17px,1.8vw,20px);max-width:62ch;line-height:1.45}
+.earned{text-align:right}
+.earned b{display:block;font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.earned span{font-size:15px;color:var(--mute)}
+.earned small{display:block;font-size:13px;color:var(--mute)}
+.climb{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#pl-fig{min-height:380px;background:var(--soft);border-radius:8px}
+#pl-svg text{font:13px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+#pl-svg .mut{fill:var(--mute)}
+.levers{border:1px solid var(--ink);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start}
+.levers h2{font-size:19px}
+.lv{display:grid;gap:4px}
+.lv label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
+.lv output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv small{color:var(--mute);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.result{background:var(--yel);color:var(--onyel);border-radius:6px;padding:12px 14px}
+.result span{font-size:14px}
+.result b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.result p{margin:6px 0 0;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink)}
+.day{border-right:1px solid var(--line);padding:10px 8px 14px;min-height:170px}
+.day:last-child{border-right:0}
+.day h3{font-size:15px;display:flex;justify-content:space-between;gap:4px;margin-bottom:8px}
+.day h3 small{font-weight:500;color:var(--mute);font-size:13px}
+.day.today{background:var(--yel);color:var(--onyel)}
+.day.today h3 small{color:var(--onyel)}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 6px;align-items:start;font-size:14px;line-height:1.3;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px}
+.tk .ck{width:20px;height:20px;margin:0;border-width:2px}
+.tk span{overflow-wrap:anywhere}
+.tk small{display:block;color:var(--mute);font-size:12px}
+.tk.dn span{text-decoration:line-through;color:var(--mute)}
+.tk button{min-height:24px;padding:0 4px;border:0;background:none;color:var(--mute);font-size:13px}
+.day .free{font-size:13px;opacity:.7}
+.addtask{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,9em) auto;gap:8px;margin:14px 0 28px}
+.pl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-bottom:28px}
+.pl2 h2{margin-bottom:10px}
+.sugl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.sugl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9.5em);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.sugl p{margin:0;overflow-wrap:anywhere}
+.sugl small{display:block;color:var(--mute);font-size:13px}
+.sugl select{min-height:40px;font-size:15px;padding:4px 8px}
+.ladder{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink);margin-left:8px}
+.ladder li{display:grid;grid-template-columns:auto minmax(0,7.5em) minmax(0,1fr);gap:8px;align-items:center;padding:7px 0 7px 12px;position:relative}
+.ladder li::before{content:"";position:absolute;left:-9px;top:50%;width:15px;height:3px;background:var(--ink)}
+.ladder li.top b{font-size:18px}
+.ladder li.done .lt{text-decoration:line-through;color:var(--mute)}
+.ladder li.cur{background:var(--yel);color:var(--onyel);border-radius:0 6px 6px 0}
+.ladder b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.ladder .ck{width:22px;height:22px;margin:0}
+.bdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-bottom:10px}
+.bdg div{background:var(--soft);border-radius:6px;padding:10px 12px}
+.bdg b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.bdg span{font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.incf{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,7em) minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.incl{list-style:none;margin:0;padding:0}
+.incl li{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.incl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{background:var(--plane);border-radius:8px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.why h2{grid-column:1/-1}
+.why p{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:-4px 0 16px}
+.pw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;flex:none}
+.pw.read{border:2px solid var(--mute)}
+.pw.write{background:var(--ink)}
+.pw.act{background:var(--red);border-radius:2px}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"conn hub ai" "plug hub auto" "tools data data";gap:56px 64px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.grp{position:relative;border:1px solid var(--ink);border-radius:8px;padding:14px;background:var(--bg);z-index:1}
+.grp h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.grp h3 small{color:var(--mute);font-weight:500;font-size:13px;white-space:nowrap}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px;align-items:baseline;font-size:15px}
+.it .pw{align-self:center}
+.it small{grid-column:2/4;color:var(--mute);font-size:13px;line-height:1.35}
+.it em{font-style:normal;font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.it button{grid-column:2/4;justify-self:start;min-height:32px;font-size:13px;margin-top:4px}
+.hub{grid-area:hub;align-self:center;background:var(--ink);color:var(--bg);border-radius:10px;padding:22px;z-index:1;position:relative}
+.hub h2{font-size:28px;margin-bottom:4px}
+.hub p{margin:0 0 12px;opacity:.75;font-size:14px}
+.hub ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hub li b{display:block;font-weight:600}
+.hub li span{font-size:14px;opacity:.75}
+.secsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end;margin-bottom:12px}
+.secsum p{margin:0;font-size:clamp(17px,1.8vw,20px)}
+.secbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--bg);margin-bottom:22px}
+.secbar i{display:block;height:100%}
+.sv-high{background:var(--red)}.sv-medium{background:var(--ink)}.sv-low{background:var(--mute)}.sv-pass{background:#1f9d55}
+.fd{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);align-items:start}
+.fd .sev{font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px;justify-self:start;white-space:nowrap;color:#fff}
+.fd .sev.sv-medium{color:var(--bg)}
+.fd h3{font-size:17px;margin-bottom:4px}
+.fd p{margin:0 0 4px;font-size:15px;overflow-wrap:anywhere}
+.fd .fix{font-weight:500}
+.fd .ar{font-size:13px;color:var(--mute)}
+.fd.ok h3{text-decoration:line-through}
+.fd label{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap;cursor:pointer}
+.fd label .ck{width:22px;height:22px;margin:0}
+@media(max-width:980px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hub hub" "conn ai" "plug auto" "tools data";gap:20px}.wires{display:none}}
+@media(max-width:860px){.climb,.pl2,.why,.phead{grid-template-columns:minmax(0,1fr)}.earned{text-align:left}.week{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.addtask{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addtask input{grid-column:1/-1}}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "conn" "ai" "plug" "auto" "tools" "data"}.fd{grid-template-columns:minmax(0,1fr)}.incf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.incf input[name=src]{grid-column:1/-1}.secsum{grid-template-columns:minmax(0,1fr)}#pl-fig{min-height:300px}}
+.tabs{padding:0 max(4vw,16px)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.secsum p.note{font-size:14px}
+.tabs b,.tabs a{flex:none}
+@media(max-width:600px){.tabs b{display:none}}
 </style>
 </head>
 <body>
+<nav class="tabs" aria-label="Views"><div class="wrap"><b>Second brain</b><a href="#" data-v="home">Overview</a><a href="#planner" data-v="planner">£1M planner</a><a href="#stack" data-v="stack">Stack &amp; security</a></div></nav>
+<div data-view="home">
 <header class="band"><div class="wrap top">
   <div>
     <h1>Second brain</h1>
@@ -198,6 +319,66 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   <span id="sync">Loading your projects…</span>
   <span>Ask Claude to add projects or actions here any time.</span>
 </div></footer>
+</div>
+<div data-view="planner" hidden>
+<section class="band"><div class="wrap">
+  <div class="phead">
+    <div><h1>£1,000,000 plan</h1><p class="lede" id="pl-lede">Your path to a million, built on the car finance deals you already broker.</p></div>
+    <div class="earned"><b id="pl-earned">£0</b><span>earned toward £1M</span><small id="pl-src">Broker Desk deals plus income you log below</small></div>
+  </div>
+  <div class="climb">
+    <div class="fig" id="pl-fig"><svg id="pl-svg" role="img" aria-label="Projected earnings climbing toward one million pounds"></svg></div>
+    <form class="levers" id="levers" onsubmit="return false">
+      <h2>Your levers</h2>
+      <div class="lv"><label for="lv-net">Net income per deal <output id="o-net"></output></label><input type="range" id="lv-net" min="200" max="2000" step="50"><small>Your 2 real deals so far carry a £1,000 admin fee each.</small></div>
+      <div class="lv"><label for="lv-start">Deals this month <output id="o-start"></output></label><input type="range" id="lv-start" min="0" max="60" step="1"></div>
+      <div class="lv"><label for="lv-add">Extra deals added each month <output id="o-add"></output></label><input type="range" id="lv-add" min="0" max="5" step="0.5"><small>How fast you grow: more dealers sending you customers.</small></div>
+      <div class="lv"><label for="lv-oth">Other income per month <output id="o-oth"></output></label><input type="range" id="lv-oth" min="0" max="10000" step="250"><small>CarCodex sponsorships, a salary, anything else.</small></div>
+      <div class="lv"><label for="lv-by">Goal date</label><input type="date" id="lv-by"></div>
+      <div class="result"><span>At this pace you reach £1M in</span><b id="pl-when">…</b><p id="pl-need"></p></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>Next 7 days</h2><p>Tick tasks off here or on Overview. Plan a suggestion to fill a day.</p></div>
+  <div class="week" id="week"></div>
+  <form class="addtask" id="addtask"><input type="text" name="t" placeholder="Add a task" aria-label="New task" autocomplete="off"><select name="p" aria-label="Project"></select><select name="d" aria-label="Day"></select><button class="pri" type="submit">Add</button></form>
+
+  <div class="pl2">
+    <div><h2>Suggested money moves</h2><ul class="sugl" id="sugl"></ul></div>
+    <div><h2>Milestones</h2><ol class="ladder" id="ladder"></ol><p class="note">The highlighted rung is where you are now. Tick a rung when you reach it.</p></div>
+  </div>
+
+  <div class="pl2">
+    <div><h2>Broker Desk, live</h2><div id="bd"><p class="note">Connecting to your deal sheet…</p></div></div>
+    <div><h2>Other income</h2>
+      <form class="incf" id="incf"><input type="date" name="d" aria-label="Date"><input type="number" name="a" min="0" step="0.01" placeholder="£" aria-label="Amount in pounds"><input type="text" name="src" placeholder="Where from" aria-label="Source"><button type="submit">Log</button></form>
+      <ul class="incl" id="incl"></ul>
+    </div>
+  </div>
+
+  <div class="why">
+    <h2>Why this plan</h2>
+    <p>Your car finance broker business already pays about £800 to £1,000 a deal. That is the shortest road to £1M: at about 50 deals a month you would earn roughly £40,000 a month. Getting there means more dealers sending you customers, and the paperwork handled so you can take more of them.</p>
+    <p>CarCodex builds an audience you can earn from later through sponsorships, but it never promotes finance: that is your own rule, and the FCA's financial promotion rules. Park the other side projects until you are doing 10 deals a month. These numbers are levers, not a promise or financial advice.</p>
+  </div>
+</div></section>
+</div>
+
+<div data-view="stack" hidden>
+<section class="band"><div class="wrap">
+  <div class="sechead"><h1>Your stack</h1><p id="st-meta"></p></div>
+  <div class="legend"><span><i class="pw read"></i>Reads only</span><span><i class="pw write"></i>Can change your data</span><span><i class="pw act"></i>Can publish or spend money</span></div>
+  <div class="map" id="map"><p class="note">Loading your stack…</p></div>
+</div></section>
+<section class="band snap"><div class="wrap">
+  <div class="secsum"><div><h1>Security check</h1><p id="sec-lede" style="margin-top:8px"></p></div><p class="note" id="sec-meta"></p></div>
+  <div class="secbar" id="secbar"></div>
+  <div id="secl"></div>
+</div></section>
+</div>
+
 
 <dialog id="dlg"><form method="dialog" id="pf" class="fl">
   <h2 id="dlgt">Project</h2>
@@ -230,7 +411,7 @@ let filter='active',query='',openDone={},undoFn=null,editing=null,tt=null;
 let db=null,ref=null,dirty=false,writing=false,loaded=false,remoteOk=false;
 
 const clean=d=>({
-  projects:Array.isArray(d?.projects)?d.projects.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||'Untitled'),area:String(p.area||''),status:STATUS[p.status]?p.status:'active',goal:String(p.goal||''),link:String(p.link||''),notes:String(p.notes||''),created:Number(p.created)||Date.now(),lastActive:Number(p.lastActive)||0,lastNote:String(p.lastNote||''),sources:Array.isArray(p.sources)?p.sources.map(String).slice(0,50):[],actions:Array.isArray(p.actions)?p.actions.filter(a=>a&&a.id).map(a=>({id:String(a.id),text:String(a.text||''),done:!!a.done,due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',doneAt:Number(a.doneAt)||0,...(a.auto?{auto:true}:{})})):[]})):[],
+  projects:Array.isArray(d?.projects)?d.projects.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||'Untitled'),area:String(p.area||''),status:STATUS[p.status]?p.status:'active',goal:String(p.goal||''),link:String(p.link||''),notes:String(p.notes||''),created:Number(p.created)||Date.now(),lastActive:Number(p.lastActive)||0,lastNote:String(p.lastNote||''),sources:Array.isArray(p.sources)?p.sources.map(String).slice(0,50):[],actions:Array.isArray(p.actions)?p.actions.filter(a=>a&&a.id).map(a=>({id:String(a.id),text:String(a.text||''),done:!!a.done,due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',doneAt:Number(a.doneAt)||0,day:/^\d{4}-\d{2}-\d{2}$/.test(a.day||'')?a.day:'',...(a.auto?{auto:true}:{})})):[]})):[],
   inbox:Array.isArray(d?.inbox)?d.inbox.filter(i=>i&&i.id).map(i=>({id:String(i.id),text:String(i.text||''),ts:Number(i.ts)||0})):[]
 });
 try{const c=localStorage.getItem(LS);if(c)S=clean(JSON.parse(c))}catch(e){}
@@ -257,7 +438,7 @@ function draw(){
   const wk=Date.now()-7*864e5;
   const doneWk=S.projects.reduce((n,p)=>n+p.actions.filter(a=>a.done&&a.doneAt>wk).length,0);
   const late=S.projects.filter(p=>p.status!=='done').reduce((n,p)=>n+p.actions.filter(a=>!a.done&&a.due&&a.due<=today()).length,0);
-  $('stats').innerHTML=`<span><b>${act.length}</b>active projects</span><span><b>${open}</b>open actions</span><span><b>${late}</b>due or late</span><span><b>${doneWk}</b>done this week</span>`;
+  $('stats').innerHTML=`<span><b>${act.length}</b>active projects</span><span><b>${open}</b>open actions</span><span><b>${late}</b>due or late</span><span><b>${doneWk}</b>done this week</span><span><a href="#planner"><b>${esc(money(earned()))}</b>toward £1M</a></span>`;
 
   // Do next: one per active project, plus any other dated action due within 3 days
   const rows=[];const soon=new Date(pd(today()).getTime()+3*864e5);
@@ -284,9 +465,12 @@ function draw(){
   const q=query.trim().toLowerCase();
   const list=S.projects.filter(p=>(filter==='all'||p.status===filter)&&(!q||[p.name,p.area,p.goal,p.notes,...p.actions.map(a=>a.text)].join(' ').toLowerCase().includes(q)));
   $('grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${q?'No project matches “'+esc(query)+'”.':'No '+(filter==='all'?'':STATUS[filter].toLowerCase()+' ')+'projects.'}</p>`;
+  if(view==='planner')renderPlan();
 }
 
 function card(p){
+  return card_(p)}
+function card_(p){
   const tot=p.actions.length,dn=p.actions.filter(a=>a.done).length,pc=tot?Math.round(dn/tot*100):0;
   const nx=nextOf(p);const show=openDone[p.id];
   const acts=p.actions.filter(a=>show||!a.done);
@@ -394,11 +578,229 @@ $('sclose').addEventListener('click',()=>$('sdlg').close());
 setInterval(()=>document.querySelectorAll('[data-ts]').forEach(el=>{const v=ago(Number(el.dataset.ts));if(v&&el.textContent!==v)el.textContent=v}),60000);
 
 function setSync(ok,msg){$('sync').innerHTML=ok?'<b>Saved to your account.</b> Synced across your devices.':esc(msg||'Saved in this browser only.')}
+// ---------- Views (hash routes) ----------
+const VIEWS=['home','planner','stack'];
+let view='home';
+function route(){const h=location.hash.replace('#','');view=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==view);
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
+  if(view==='planner'){renderPlan();drawClimb()}if(view==='stack'){renderStack();drawWires()}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+// ---------- Money ----------
+const gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+const money=v=>gbp.format(Math.round(v||0));
+const short=v=>v>=1e6?'£'+(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?'£'+Math.round(v/1e3)+'k':money(v);
+const nm=(v,d)=>{const n=Number(v);return isFinite(n)?n:d};
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const mlabel=d=>d.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+
+// ---------- Plan document (brain/plan) ----------
+const cleanPlan=d=>({
+  target:Math.max(1000,nm(d?.target,1e6)),
+  by:/^\d{4}-\d{2}-\d{2}$/.test(d?.by||'')?d.by:'2030-12-31',
+  net:Math.min(5000,Math.max(0,nm(d?.net,800))),start:Math.max(0,nm(d?.start,2)),add:Math.max(0,nm(d?.add,1)),oth:Math.max(0,nm(d?.oth,0)),
+  income:Array.isArray(d?.income)?d.income.filter(i=>i&&i.id).map(i=>({id:String(i.id),date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')?i.date:today(),amount:nm(i.amount,0),src:String(i.src||'')})):[],
+  milestones:Array.isArray(d?.milestones)?d.milestones.filter(m=>m&&m.id).map(m=>({id:String(m.id),amt:String(m.amt||''),text:String(m.text||''),done:!!m.done})):[],
+  focus:Array.isArray(d?.focus)?d.focus.map(String):[],
+  sheet:/^[A-Za-z0-9_-]{20,100}$/.test(d?.sheet||'')?d.sheet:'',
+  secDone:d?.secDone&&typeof d.secDone==='object'?Object.fromEntries(Object.entries(d.secDone).filter(([k,v])=>v===true)):{}
+});
+let PL=cleanPlan({});try{const c=localStorage.getItem(LS+'-plan');if(c)PL=cleanPlan(JSON.parse(c))}catch(e){}
+let planRef=null,pDirty=false,pWriting=false,pt=null;
+function savePlan(){try{localStorage.setItem(LS+'-plan',JSON.stringify(PL))}catch(e){}if(!planRef)return;pDirty=true;clearTimeout(pt);pt=setTimeout(flushPlan,700)}
+async function flushPlan(){if(!planRef||pWriting||!pDirty)return;pWriting=true;pDirty=false;try{await planRef.set(JSON.parse(JSON.stringify(PL)))}catch(e){toast('Could not save the plan to your account')}pWriting=false;if(pDirty)flushPlan()}
+
+// ---------- Broker Desk (live from the deal sheet) ----------
+let BD=null,bdErr='';
+const RANGE='Sheet1!G4:V2000';let sheetWatch=null,sheetId='';
+const gnum=s=>{const n=parseFloat(String(s??'').replace(/[£,\s]/g,''));return isFinite(n)?n:0};
+const dmy=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s||'').trim());return m?m[3]+'-'+pad(m[2])+'-'+pad(m[1]):''};
+function parseDeals(rows,storedAt){
+  const r={earned:0,claw:0,done:0,unw:0,pipe:0,pipeN:0,month:0,sample:0,real:0,storedAt};const ym=today().slice(0,7);
+  for(const row of Array.isArray(rows)?rows:[]){if(!Array.isArray(row))continue;const st=String(row[11]||'').trim();if(!st)continue;
+    if(/SAMPLE DATA/i.test(String(row[15]||''))){r.sample++;continue}r.real++;
+    const fee=gnum(row[0]),dc=gnum(row[7]),dt=dmy(row[12]);if(dt.startsWith(ym))r.month++;
+    if(st==='Completed'){r.earned+=fee-dc;r.done++}else if(st==='Unwind'){r.claw+=fee;r.unw++}else{r.pipe+=fee-dc;r.pipeN++}}
+  r.earned-=r.claw;return r}
+const earned=()=>(BD?BD.earned:0)+PL.income.reduce((t,i)=>t+i.amount,0);
+
+// ---------- Projection ----------
+function project(){
+  const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),1);const by=pd(PL.by);
+  const N=Math.max(1,(by.getFullYear()-start.getFullYear())*12+by.getMonth()-start.getMonth()+1);
+  const pts=[{i:0,c:earned()}];let c=earned(),hit=-1;
+  for(let i=1;i<=360&&(hit<0||i<=Math.max(hit,N)+3);i++){const deals=Math.min(400,PL.start+PL.add*(i-1));c+=deals*PL.net+PL.oth;pts.push({i,c,deals});if(hit<0&&c>=PL.target)hit=i}
+  const need=PL.target-earned()-PL.oth*N-PL.net*PL.start*N;const addNeed=PL.net>0&&N>1?need/(PL.net*N*(N-1)/2):0;
+  return{start,N,pts,hit,addNeed,at:i=>new Date(start.getFullYear(),start.getMonth()+i,1)}}
+
+function drawClimb(){
+  const s=$('pl-svg');if(!s||view!=='planner')return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const P_=project(),T=PL.target;const narrow=W<520;
+  const L=narrow?44:60,R=narrow?12:24,Tp=28,B=34;const last=Math.max(12,Math.min(P_.pts.length-1,(P_.hit>0?Math.max(P_.hit,P_.N):P_.N)+2));
+  const yMax=T*1.12;const x=i=>L+(W-L-R)*i/last,y=v=>Tp+(H-Tp-B)*(1-Math.min(v,yMax)/yMax);
+  const pts=P_.pts.filter(p=>p.i<=last);
+  let area=`M${x(0)},${y(0)}`+pts.map(p=>`L${x(p.i).toFixed(1)},${y(p.c).toFixed(1)}`).join('')+`L${x(pts[pts.length-1].i)},${y(0)}Z`;
+  let line=pts.map((p,k)=>(k?'L':'M')+x(p.i).toFixed(1)+','+y(p.c).toFixed(1)).join('');
+  let g='';
+  for(let v=0;v<=T;v+=T/4){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" class="mut">${esc(short(v))}</text>`}
+  const yrs=[];for(let i=0;i<=last;i++){const d=P_.at(i);if(d.getMonth()===0)yrs.push(i)}
+  const step=narrow&&yrs.length>4?2:1;yrs.forEach((i,k)=>{if(k%step)return;g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" class="mut">${P_.at(i).getFullYear()}</text>`});
+  const dx=x(Math.min(P_.N,last));
+  g+=`<line x1="${dx}" x2="${dx}" y1="${Tp-6}" y2="${y(0)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${dx-6}" y="${y(0)-8}" text-anchor="end" class="mut">Goal date</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(T)}" y2="${y(T)}" stroke="var(--ink)" stroke-width="2"/>`;
+  let hitLbl='';
+  if(P_.hit>0&&P_.hit<=last){const hx=x(P_.hit),hy=y(T);hitLbl=`<circle cx="${hx}" cy="${hy}" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${Math.min(hx,W-R-4)}" y="${hy-14}" text-anchor="${hx>W*.7?'end':'middle'}" font-weight="700">£1M, ${esc(mlabel(P_.at(P_.hit)))}</text>`}
+  const ex=earned();
+  s.innerHTML=g+`<path d="${area}" fill="color-mix(in srgb,var(--ink) 14%,transparent)"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+hitLbl+
+    `<circle cx="${x(0)}" cy="${y(ex)}" r="6" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${x(0)+10}" y="${y(ex)-10}">Today: ${esc(money(ex))}</text>`;
+}
+const climbRO=new ResizeObserver(()=>drawClimb());
+
+function renderLevers(){
+  const set=(id,v,f)=>{$('lv-'+id).value=v;$('o-'+id).textContent=f(v)};
+  set('net',PL.net,money);set('start',PL.start,v=>v+(v==1?' deal':' deals'));set('add',PL.add,v=>'+'+v+' a month');set('oth',PL.oth,v=>money(v)+' a month');
+  $('lv-by').value=PL.by;
+  const P_=project();
+  $('pl-when').textContent=P_.hit>0?P_.at(P_.hit).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'more than 30 years';
+  const late=P_.hit<0||P_.hit>P_.N;const byL=pd(PL.by).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+  const peak=P_.hit>0?P_.pts[P_.hit].deals:0;
+  $('pl-need').textContent=(late?`That misses your ${byL} goal. To make it, add about ${Math.ceil(P_.addNeed*2)/2} extra deals each month.`:`That beats your ${byL} goal.`)+(peak?` By then you'd be doing about ${Math.round(peak)} deals a month.`:'');
+  $('pl-earned').textContent=money(earned());
+}
+
+function weekDays(){const t=pd(today());return[...Array(7)].map((_,i)=>{const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);return{iso:iso(d),d}})}
+function dayName(isoS){const d=pd(isoS),i=Math.round((d-pd(today()))/864e5);return i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'long'})}
+
+function renderPlan(){
+  if(!$('week'))return;
+  renderLevers();
+  const days=weekDays(),acts=[];S.projects.forEach(p=>p.actions.forEach(a=>acts.push({p,a})));
+  $('week').innerHTML=days.map((w,k)=>{const list=acts.filter(x=>x.a.day===w.iso);
+    return`<div class="day${k===0?' today':''}"><h3>${esc(w.d.toLocaleDateString('en-GB',{weekday:'short'}))} ${w.d.getDate()}<small>${k===0?'Today':''}</small></h3><ul>${list.map(x=>`<li class="tk${x.a.done?' dn':''}"><input type="checkbox" class="ck" ${x.a.done?'checked':''} data-done="${esc(x.p.id)}|${esc(x.a.id)}" aria-label="Done: ${esc(x.a.text)}"><span>${esc(x.a.text)}<small>${esc(x.p.name)}</small></span>${x.a.done?'':`<button type="button" data-unplan="${esc(x.p.id)}|${esc(x.a.id)}" aria-label="Unplan">✕</button>`}</li>`).join('')||'<li class="free">Nothing planned</li>'}</ul></div>`}).join('');
+  const opts=days.map(w=>`<option value="${w.iso}">${esc(dayName(w.iso))}</option>`).join('');
+  const ap=S.projects.filter(p=>p.status==='active');
+  const f=$('addtask');const keepP=f.p.value,keepD=f.d.value;
+  f.p.innerHTML=ap.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');f.d.innerHTML=opts;
+  if(keepP&&ap.some(p=>p.id===keepP))f.p.value=keepP;else if(ap.some(p=>p.id===PL.focus[0]))f.p.value=PL.focus[0];if(keepD)f.d.value=keepD;
+  const rank=p=>{const i=PL.focus.indexOf(p.id);return i<0?9:i};
+  const sug=[];ap.slice().sort((a,b)=>rank(a)-rank(b)).forEach(p=>p.actions.filter(a=>!a.done&&!a.day).forEach(a=>sug.push({p,a})));
+  sug.sort((x,y)=>rank(x.p)-rank(y.p)||((x.a.due||'9999')<(y.a.due||'9999')?-1:(x.a.due||'9999')>(y.a.due||'9999')?1:0));
+  $('sugl').innerHTML=sug.slice(0,8).map(x=>`<li><p>${esc(x.a.text)}<small>${esc(x.p.name)}${PL.focus.includes(x.p.id)?' · money engine':''}${x.a.due?' · due '+esc(dueLabel(x.a.due).t):''}</small></p><select data-plan="${esc(x.p.id)}|${esc(x.a.id)}" aria-label="Plan for a day"><option value="">Plan for…</option>${opts}</select></li>`).join('')||'<li><p class="note">Every open task is already planned.</p></li>';
+  const ms=PL.milestones;const cur=ms.findIndex(m=>!m.done);
+  $('ladder').innerHTML=ms.map((m,i)=>({m,i})).reverse().map(({m,i})=>`<li class="${i===ms.length-1?'top ':''}${m.done?'done ':''}${i===cur?'cur':''}"><input type="checkbox" class="ck" data-ms="${esc(m.id)}" ${m.done?'checked':''} aria-label="Reached: ${esc(m.text)}"><b>${esc(m.amt)}</b><span class="lt">${esc(m.text)}</span></li>`).join('');
+  renderBD();
+  $('incl').innerHTML=PL.income.slice().sort((a,b)=>a.date<b.date?1:-1).map(i=>`<li><span>${esc(pd(i.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</span><span>${esc(i.src)}</span><b>${esc(money(i.amount))}</b><button type="button" class="ghost" data-incdel="${esc(i.id)}" aria-label="Delete entry">✕</button></li>`).join('')||'<li><span class="note" style="grid-column:1/-1">Log CarCodex sponsorships, side income or pay here. It counts toward the £1M.</span></li>';
+  if(!$('incf').d.value)$('incf').d.value=today();
+}
+function renderBD(){
+  const el=$('bd');if(!el)return;
+  if(!BD){el.innerHTML=bdErr?`<p class="note">${esc(bdErr)}</p>${/approval|allow/i.test(bdErr)?'<button type="button" class="pri" id="bdgo">Connect my deal sheet</button>':''}`:'<p class="note">Connecting to your deal sheet…</p>';return}
+  el.innerHTML=`<div class="bdg"><div><b>${esc(money(BD.earned))}</b><span>Earned (${BD.done} completed)</span></div><div><b>${esc(money(BD.pipe))}</b><span>In the pipeline (${BD.pipeN} deals)</span></div><div><b>${BD.month}</b><span>Deals this month</span></div></div>`+
+   `<p class="note">${BD.sample?`${BD.sample} sample rows ignored. `:''}Read from your Google Sheet (money columns only)${BD.storedAt?', '+esc(ago(BD.storedAt)):''}. <a href="https://claude.ai/artifact/9USxGbf5PaVSoGxc7LFYK5" target="_blank" rel="noopener">Open Broker Desk</a></p>`;
+}
+
+// planner events
+document.addEventListener('input',e=>{const t=e.target;if(!t.id||!t.id.startsWith('lv-'))return;const k=t.id.slice(3);
+  if(k==='by'){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value))PL.by=t.value}else PL[k]=Number(t.value);renderLevers();drawClimb();savePlan()});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.plan&&t.value){const[pid,aid]=d.plan.split('|');const a=P(pid)?.actions.find(x=>x.id===aid);if(!a)return;a.day=t.value;commit('Planned for '+dayName(t.value).toLowerCase())}
+  if(d.ms){const m=PL.milestones.find(x=>x.id===d.ms);if(m){m.done=t.checked;savePlan();renderPlan();if(t.checked)toast('Milestone reached: '+m.amt)}}
+  if(d.sec){if(t.checked)PL.secDone[d.sec]=true;else delete PL.secDone[d.sec];savePlan();renderStack()}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.unplan){const[pid,aid]=d.unplan.split('|');const a=P(pid)?.actions.find(x=>x.id===aid);if(a){a.day='';commit()}}
+  if(d.incdel){PL.income=PL.income.filter(i=>i.id!==d.incdel);savePlan();renderPlan();drawClimb();toast('Entry deleted')}
+  if(d.run)runTrigger(d.run,b);
+  if(b.id==='bdgo')connectSheet();
+});
+document.addEventListener('submit',e=>{const f=e.target;
+  if(f.id==='addtask'){e.preventDefault();const p=P(f.p.value),v=f.t.value.trim();if(!p||!v)return;p.actions.push({id:uid(),text:v,done:false,due:'',doneAt:0,day:f.d.value});f.t.value='';commit('Added to '+dayName(f.d.value).toLowerCase())}
+  if(f.id==='incf'){e.preventDefault();const a=Number(f.a.value);if(!(a>0))return;PL.income.push({id:uid(),date:f.d.value||today(),amount:a,src:f.src.value.trim()});f.a.value='';f.src.value='';savePlan();renderPlan();drawClimb();toast('Logged '+money(a))}
+});
+
+// ---------- Stack & security (brain/stack, brain/security, written by Claude) ----------
+let STK=null,SEC=null,TRG=null,trgErr='';
+const AREA={conn:'Connectors',ai:'Other AI',plug:'Claude Code plugins',tools:'Tools and MCP servers',auto:'Automations',data:'Where your data lives'};
+const POW=p=>['read','write','act'].includes(p)?p:'write';
+function itemsFor(g){
+  if(g.id!=='auto'||!TRG)return(g.items||[]);
+  const byName=Object.fromEntries((g.items||[]).map(i=>[String(i.name),i]));
+  return TRG.map(t=>{const base=byName[t.name]||{};const nx=t.next_run_at?new Date(t.next_run_at):null;const ls=t.last_run&&t.last_run.status?String(t.last_run.status).replace('ROUTINE_RUN_STATUS_','').toLowerCase():'';
+    return{name:t.name,power:base.power||'write',tag:base.tag||'',note:(t.enabled===false?'Paused':nx?'Next run '+nx.toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'')+(ls?' · last run '+ls:''),trig:t.id}})}
+function renderStack(){
+  const map=$('map');if(!map)return;
+  if(!STK){map.innerHTML='<p class="note">Your stack appears here once Claude has mapped it.</p>';}
+  else{
+    $('st-meta').textContent='Mapped by Claude '+ago(STK.updatedAt)+(TRG?' · automations live':'');
+    const hub=STK.hub||{};
+    const groups=(STK.groups||[]).filter(g=>AREA[g.id]);
+    map.innerHTML='<svg class="wires" id="wires" aria-hidden="true"></svg>'+
+      `<div class="hub" id="hubbox"><h2>${esc(hub.name||'Claude')}</h2><p>${esc(hub.note||'')}</p><ul>${(hub.items||[]).map(i=>`<li><b>${esc(i.name)}</b><span>${esc(i.note||'')}</span></li>`).join('')}</ul></div>`+
+      groups.map(g=>{const its=itemsFor(g);return`<div class="grp" style="grid-area:${g.id}" data-g="${g.id}"><h3>${esc(g.name||AREA[g.id])}<small>${its.length}</small></h3><ul>${its.map(i=>`<li class="it"><i class="pw ${POW(i.power)}" title="${POW(i.power)==='act'?'Can publish or spend':POW(i.power)==='read'?'Reads only':'Can change data'}"></i><span>${esc(i.name)}</span>${i.tag?`<em>${esc(i.tag)}</em>`:'<span></span>'}${i.note?`<small>${esc(i.note)}</small>`:''}${i.trig&&/second brain sync/i.test(i.name)?`<button type="button" data-run="${esc(i.trig)}">Run now</button>`:''}</li>`).join('')}</ul></div>`}).join('');
+  }
+  if(!SEC){$('secl').innerHTML='<p class="note">No security check yet. Ask Claude to run one.</p>';$('secbar').innerHTML='';$('sec-lede').textContent='';return}
+  const F=(SEC.findings||[]).filter(f=>f&&f.id);const SV=['high','medium','low','pass'];const LBL={high:'Fix now',medium:'Watch',low:'Low',pass:'Pass'};
+  const open=f=>f.sev!=='pass'&&!PL.secDone[f.id];
+  const cnt=k=>F.filter(f=>f.sev===k&&open(f)).length;const fixed=F.filter(f=>f.sev!=='pass'&&PL.secDone[f.id]).length,pass=F.filter(f=>f.sev==='pass').length;
+  $('sec-lede').textContent=`${cnt('high')} to fix now, ${cnt('medium')} to watch, ${cnt('low')} low. ${pass+fixed} passing${fixed?` (${fixed} fixed by you)`:''}.`;
+  $('sec-meta').textContent='Checked by Claude '+ago(SEC.checkedAt)+'. Ask Claude to run it again any time.';
+  const tot=F.length||1;$('secbar').innerHTML=['high','medium','low'].map(k=>`<i class="sv-${k}" style="width:${cnt(k)/tot*100}%" title="${LBL[k]}"></i>`).join('')+`<i class="sv-pass" style="width:${(pass+fixed)/tot*100}%" title="Passing"></i>`;
+  const sorted=F.slice().sort((a,b)=>(open(b)-open(a))||SV.indexOf(a.sev)-SV.indexOf(b.sev));
+  $('secl').innerHTML=sorted.map(f=>{const ok=f.sev!=='pass'&&PL.secDone[f.id];const sv=ok?'pass':SV.includes(f.sev)?f.sev:'low';
+    return`<div class="fd${ok?' ok':''}"><span class="sev sv-${sv}">${ok?'Fixed':LBL[sv]}</span><div><h3>${esc(f.title)}</h3><p>${esc(f.detail||'')}</p>${f.fix&&f.sev!=='pass'?`<p class="fix">Fix: ${esc(f.fix)}</p>`:''}<span class="ar">${esc(f.area||'')}</span></div>${f.sev!=='pass'?`<label><input type="checkbox" class="ck" data-sec="${esc(f.id)}" ${ok?'checked':''}>Fixed</label>`:'<span></span>'}</div>`}).join('');
+  drawWires();
+}
+function drawWires(){
+  const w=$('wires'),m=$('map'),h=$('hubbox');if(!w||!h||view!=='stack'||getComputedStyle(w).display==='none')return;
+  const mr=m.getBoundingClientRect(),hr=h.getBoundingClientRect();const rel=r=>({l:r.left-mr.left,r:r.right-mr.left,t:r.top-mr.top,b:r.bottom-mr.top,cx:(r.left+r.right)/2-mr.left,cy:(r.top+r.bottom)/2-mr.top});
+  const H_=rel(hr);let d='';
+  m.querySelectorAll('.grp').forEach(g=>{const G=rel(g.getBoundingClientRect());let x1,y1,x2,y2;
+    if(G.r<H_.l){x1=H_.l;y1=Math.min(Math.max(G.cy,H_.t+20),H_.b-20);x2=G.r;y2=G.cy;const mx=(x1+x2)/2;d+=`M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`}
+    else if(G.l>H_.r){x1=H_.r;y1=Math.min(Math.max(G.cy,H_.t+20),H_.b-20);x2=G.l;y2=G.cy;const mx=(x1+x2)/2;d+=`M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`}
+    else{x1=H_.cx;y1=H_.b;x2=Math.min(Math.max(H_.cx,G.l+30),G.r-30);y2=G.t;const my=(y1+y2)/2;d+=`M${x1},${y1}C${x1},${my} ${x2},${my} ${x2},${y2}`}});
+  w.innerHTML=`<path d="${d}"/>`;
+}
+const wireRO=new ResizeObserver(()=>drawWires());
+
+// ---------- Connectors: deal sheet and scheduled tasks ----------
+let mcp=null;
+function mcpMsg(e,what){const c=e&&e.code;
+  if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required')return`Allow ${what} for this page to see live numbers.`;
+  if(c==='needs_reauth')return`Reconnect ${what} in claude.ai Settings, Connectors.`;
+  if(c==='server_not_connected'||c==='selection_required')return`Add ${what} in claude.ai Settings, Connectors.`;
+  if(c==='server_unavailable')return`${what} isn't answering right now; showing the last numbers.`;
+  return`Couldn't read ${what} just now.`}
+function onSheet(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;BD=parseDeals(p&&p.values,ev.result.cache?ev.result.cache.storedAt:Date.now());bdErr=''}
+  else{const c=ev.error&&ev.error.code;if(['needs_reauth','server_not_connected','approval_required','not_in_manifest','blocked_by_policy','consent_required'].includes(c))BD=null;bdErr=mcpMsg(ev.error,'Google Sheets')}
+  render();drawClimb()}
+function watchSheet(){if(!mcp||!PL.sheet||PL.sheet===sheetId)return;if(sheetWatch)sheetWatch();sheetId=PL.sheet;sheetWatch=mcp.watchTool('Google Sheets','get_values',{spreadsheetId:sheetId,range:RANGE},onSheet,{refetchInterval:900000,cache:{staleTime:300000,gcTime:604800000}})}
+async function connectSheet(){if(!mcp||!PL.sheet)return;try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:PL.sheet,range:RANGE});onSheet({type:'data',result:r})}catch(e){onSheet({type:'error',error:e})}}
+function onTrig(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;const arr=Array.isArray(p)?p:Array.isArray(p&&p.data)?p.data:Array.isArray(p&&p.triggers)?p.triggers:null;TRG=arr?arr.filter(t=>t&&t.name).map(t=>({id:String(t.id||''),name:String(t.name),enabled:t.enabled!==false,next_run_at:t.next_run_at||'',last_run:t.last_run||null})):null;trgErr=''}
+  else trgErr=mcpMsg(ev.error,'Claude Code Remote');renderStack()}
+async function runTrigger(id,btn){if(!mcp)return;btn.disabled=true;btn.textContent='Starting…';
+  try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:id});btn.textContent='Running: updates in a few minutes';toast('Sync started')}
+  catch(e){btn.disabled=false;btn.textContent='Run now';toast(e&&e.code==='approval_required'?'Allow the action to run the sync':'Could not start the sync')}}
+
+// overview link + boot
+document.querySelector('.tabs')&&route();
+climbRO.observe($('pl-svg'));wireRO.observe($('map'));
+(async()=>{
+  try{mcp=window.claude?.use?await window.claude.use('mcp'):null}catch(e){mcp=null}
+  if(!mcp){bdErr='Open this page in Claude to see your deal sheet live.';renderBD();return}
+  if(PL.sheet)watchSheet();else{bdErr='Waiting for your deal sheet details…';renderBD()}
+  mcp.watchTool('Claude Code Remote','list_triggers',{},onTrig,{refetchInterval:300000,cache:{staleTime:60000,gcTime:86400000}});
+})();
+
 render();renderSnap();
 (async()=>{
   try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
   if(!db){live=false;renderSnap();setSync(false,'Saved in this browser only.');return}
   ref=db.doc('brain/main');
+  planRef=db.doc('brain/plan');
+  planRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites||pDirty||pWriting)return;if(s.exists){PL=cleanPlan(s.data());try{localStorage.setItem(LS+'-plan',JSON.stringify(PL))}catch(e){}render();renderPlan();drawClimb();renderStack();watchSheet()}},()=>{planRef=null});
+  db.doc('brain/stack').onSnapshot(s=>{STK=s.exists?s.data():null;renderStack()},()=>{});
+  db.doc('brain/security').onSnapshot(s=>{SEC=s.exists?s.data():null;renderStack()},()=>{});
   db.doc('brain/snapshot').onSnapshot(s=>{if(!s.metadata.fromCache)live=true;SN=s.exists?s.data():null;renderSnap()},()=>{live=false;renderSnap()});
   const timer=setTimeout(()=>{if(!remoteOk)setSync(false,'Can’t reach your account yet; showing the copy in this browser.')},10000);
   ref.onSnapshot(s=>{
