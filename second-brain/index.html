@@ -665,7 +665,7 @@ function renderLevers(){
   $('pl-when').textContent=P_.hit>0?P_.at(P_.hit).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'more than 30 years';
   const late=P_.hit<0||P_.hit>P_.N;const byL=pd(PL.by).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
   const peak=P_.hit>0?P_.pts[P_.hit].deals:0;
-  $('pl-need').textContent=(late?`That misses your ${byL} goal. To make it, add about ${Math.ceil(P_.addNeed*2)/2} extra deals each month.`:`That beats your ${byL} goal.`)+(peak?` By then you'd be doing about ${Math.round(peak)} deals a month.`:'');
+  $('pl-need').textContent=(late?`That misses your ${byL} goal. To make it, add about ${Math.ceil(P_.addNeed*2)/2} extra ${Math.ceil(P_.addNeed*2)/2===1?'deal':'deals'} each month.`:`That beats your ${byL} goal.`)+(peak?` By then you'd be doing about ${Math.round(peak)} deals a month.`:'');
   $('pl-earned').textContent=money(earned());
 }
 
