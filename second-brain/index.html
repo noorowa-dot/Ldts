@@ -109,8 +109,37 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .toast button{background:var(--yel);color:var(--onyel);border:0;min-height:36px}
 .foot{color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
 .foot b{color:var(--ink);font-weight:600}
-@media(prefers-reduced-motion:no-preference){.nx,.act{transition:background .2s}}
-@media(max-width:860px){.top,.main{grid-template-columns:minmax(0,1fr)}}
+.snap{background:var(--plane)}
+.sg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px}
+.sum{font-size:clamp(18px,2vw,22px);line-height:1.4;margin:0 0 20px;max-width:62ch}
+.sub{font-size:15px;font-weight:600;margin:0 0 8px}
+.now{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.now li{background:var(--bg);border-radius:6px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.now li:first-child{background:var(--yel);color:var(--onyel)}
+.now b{font-weight:600}
+.now span{font-size:15px;opacity:.8}
+.sugg{margin:0;padding-left:20px;display:grid;gap:4px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.feed time{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:3px}
+.feed p{margin:0;overflow-wrap:anywhere}
+.feed small{display:block;color:var(--mute);font-size:13px}
+.feed a{color:inherit}
+.snapfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:14px;color:var(--mute)}
+.snapfoot b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1f9d55;margin-right:7px;vertical-align:1px}
+.dot.off{background:var(--mute)}
+.hist{margin-top:10px;font-size:15px}
+.hist summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.hist ol{list-style:none;margin:6px 0 0;padding:0}
+.hist li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.hist time{font-weight:600;white-space:nowrap}
+.last{font-size:13px;color:var(--mute)}
+.last.quiet{color:var(--red);font-weight:600}
+.latest{font-size:14px;margin:0;color:var(--mute);overflow-wrap:anywhere}
+#stext{width:100%;min-height:260px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.nx,.act{transition:background .2s}.dot.on{animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.35}}}
+@media(max-width:860px){.top,.main,.sg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nx{grid-template-columns:44px minmax(0,1fr) auto}.nx .pj{grid-column:2/4;grid-row:1}.nx .t{grid-column:2/3}.nx .ck{grid-row:1/3}.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -125,6 +154,25 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
     <p class="caphint">Lands in the inbox. Sort it into a project when you have a minute.</p>
   </form>
 </div></header>
+
+<section class="band snap" aria-labelledby="h-snap"><div class="wrap">
+  <div class="sg">
+    <div>
+      <div class="sechead"><h2 id="h-snap">Snapshot</h2><p>Written by Claude from what you've been working on</p></div>
+      <p class="sum" id="sum">Loading the latest snapshot…</p>
+      <h3 class="sub">Working on now</h3>
+      <ul class="now" id="focus"></ul>
+      <h3 class="sub">Suggested next moves</h3>
+      <ol class="sugg" id="sugg"></ol>
+    </div>
+    <div>
+      <div class="sechead"><h2>Recent activity</h2><p id="actn"></p></div>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </div>
+  <div class="snapfoot"><span id="live"><span class="dot off"></span>Connecting…</span><button type="button" id="copy">Copy snapshot</button></div>
+  <details class="hist" id="hist" hidden><summary id="histn">Past snapshots</summary><ol id="histl"></ol></details>
+</div></section>
 
 <main class="band" style="padding-top:28px"><div class="wrap main">
   <section aria-labelledby="h-next">
@@ -164,6 +212,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   <div class="dlgb"><button type="button" class="ghost" id="f-del">Delete project</button><span style="display:flex;gap:8px"><button type="button" id="f-cancel">Cancel</button><button class="pri" type="submit" id="f-save">Save</button></span></div>
 </form></dialog>
 <datalist id="areas"></datalist>
+<dialog id="sdlg"><div class="fl"><h2>Snapshot</h2><p style="margin:0;color:var(--mute);font-size:14px">Select all and copy it.</p><textarea id="stext" readonly></textarea><div class="dlgb"><span></span><button type="button" class="pri" id="sclose">Close</button></div></div></dialog>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo">Undo</button></div>
 
 <script>
@@ -181,7 +230,7 @@ let filter='active',query='',openDone={},undoFn=null,editing=null,tt=null;
 let db=null,ref=null,dirty=false,writing=false,loaded=false,remoteOk=false;
 
 const clean=d=>({
-  projects:Array.isArray(d?.projects)?d.projects.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||'Untitled'),area:String(p.area||''),status:STATUS[p.status]?p.status:'active',goal:String(p.goal||''),link:String(p.link||''),notes:String(p.notes||''),created:Number(p.created)||Date.now(),actions:Array.isArray(p.actions)?p.actions.filter(a=>a&&a.id).map(a=>({id:String(a.id),text:String(a.text||''),done:!!a.done,due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',doneAt:Number(a.doneAt)||0})):[]})):[],
+  projects:Array.isArray(d?.projects)?d.projects.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||'Untitled'),area:String(p.area||''),status:STATUS[p.status]?p.status:'active',goal:String(p.goal||''),link:String(p.link||''),notes:String(p.notes||''),created:Number(p.created)||Date.now(),lastActive:Number(p.lastActive)||0,lastNote:String(p.lastNote||''),sources:Array.isArray(p.sources)?p.sources.map(String).slice(0,50):[],actions:Array.isArray(p.actions)?p.actions.filter(a=>a&&a.id).map(a=>({id:String(a.id),text:String(a.text||''),done:!!a.done,due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||'')?a.due:'',doneAt:Number(a.doneAt)||0,...(a.auto?{auto:true}:{})})):[]})):[],
   inbox:Array.isArray(d?.inbox)?d.inbox.filter(i=>i&&i.id).map(i=>({id:String(i.id),text:String(i.text||''),ts:Number(i.ts)||0})):[]
 });
 try{const c=localStorage.getItem(LS);if(c)S=clean(JSON.parse(c))}catch(e){}
@@ -192,8 +241,17 @@ const dueLabel=s=>{if(!s)return'';const t=pd(today()),d=pd(s),n=Math.round((d-t)
   if(n<7)return{t:d.toLocaleDateString(undefined,{weekday:'short'})};
   return{t:d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}};
 const nextOf=p=>p.actions.find(a=>!a.done);
+const ago=ts=>{if(!ts)return'';const m=Math.round((Date.now()-ts)/6e4);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');const d=Math.round(h/24);return d===1?'yesterday':d+' days ago'};
+const QUIET=7*864e5;
 
 function render(){
+  const keep={};document.querySelectorAll('form[data-add]').forEach(f=>{if(f.t.value||f.d.value)keep[f.dataset.add]=[f.t.value,f.d.value]});
+  const ae=document.activeElement,af=ae&&ae.form&&ae.form.dataset.add,an=ae&&ae.name;
+  draw();
+  for(const k in keep){const f=document.querySelector(`form[data-add="${CSS.escape(k)}"]`);if(f){f.t.value=keep[k][0];f.d.value=keep[k][1]}}
+  if(af){const f=document.querySelector(`form[data-add="${CSS.escape(af)}"]`);if(f&&f[an])f[an].focus()}
+}
+function draw(){
   const act=S.projects.filter(p=>p.status==='active');
   const open=S.projects.filter(p=>p.status!=='done').reduce((n,p)=>n+p.actions.filter(a=>!a.done).length,0);
   const wk=Date.now()-7*864e5;
@@ -234,8 +292,9 @@ function card(p){
   const acts=p.actions.filter(a=>show||!a.done);
   const link=/^https:\/\//i.test(p.link)?`<a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">Open project link</a>`:'';
   return`<article class="card${p.status==='done'?' done':''}">
-  <div class="ch"><div><h3>${esc(p.name)}</h3><div class="meta" style="margin-top:6px"><span class="st ${p.status}">${STATUS[p.status]}</span>${p.area?`<span>${esc(p.area)}</span>`:''}</div></div><button class="ghost" type="button" data-edit="${esc(p.id)}">Edit</button></div>
+  <div class="ch"><div><h3>${esc(p.name)}</h3><div class="meta" style="margin-top:6px"><span class="st ${p.status}">${STATUS[p.status]}</span>${p.area?`<span>${esc(p.area)}</span>`:''}${p.lastActive?`<span class="last${p.status==='active'&&Date.now()-p.lastActive>QUIET?' quiet':''}">${p.status==='active'&&Date.now()-p.lastActive>QUIET?'Last touched ':'Worked on '}<span data-ts="${p.lastActive}">${esc(ago(p.lastActive))}</span></span>`:''}</div></div><button class="ghost" type="button" data-edit="${esc(p.id)}">Edit</button></div>
   ${p.goal?`<p class="goal">${esc(p.goal)}</p>`:''}
+  ${p.lastNote?`<p class="latest">Latest: ${esc(p.lastNote)}</p>`:''}
   <div><div class="meter"><i style="width:${pc}%"></i></div><div class="prog"><span>${dn} of ${tot} done</span><span>${pc}%</span></div></div>
   <ul class="acts">${acts.map(a=>{const d=dueLabel(a.due);return`<li class="act${a.done?' is-done':''}${a===nx?' first':''}"><input type="checkbox" class="ck" ${a.done?'checked':''} data-done="${esc(p.id)}|${esc(a.id)}" aria-label="Done: ${esc(a.text)}"><span class="tx">${esc(a.text)}${d?`<small class="${d.late&&!a.done?'due late':''}">${esc(d.t)}</small>`:''}</span><span class="ab">${!a.done&&a!==nx?`<button class="ghost" type="button" data-top="${esc(p.id)}|${esc(a.id)}" title="Make this the next action">Next</button>`:''}<button class="ghost" type="button" data-adel="${esc(p.id)}|${esc(a.id)}" aria-label="Delete action">✕</button></span></li>`}).join('')||'<li class="empty" style="padding:6px 0">No open actions. What is the very next step?</li>'}</ul>
   ${dn?`<button class="ghost showdone" type="button" data-sd="${esc(p.id)}">${show?'Hide':'Show'} ${dn} done</button>`:''}
@@ -296,12 +355,51 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!ref
 async function flush(){if(!ref||writing)return;if(!dirty)return;writing=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(S)));setSync(true)}catch(e){setSync(false,e&&e.code==='quota_exceeded'?'Storage is full. Delete some old projects.':'Could not save to your account; kept in this browser.')}
   writing=false;if(dirty)flush()}
+// Snapshot (written by the scheduled Claude sync)
+let SN=null,live=null;
+const PN=id=>{const p=P(id);return p?p.name:''};
+const KIND={artifact:'Page',session:'Claude session',code:'Code',dashboard:'Dashboard'};
+function renderSnap(){
+  if(!SN){$('sum').textContent=live===false?'Snapshots appear when the page is opened in Claude while signed in.':'The first snapshot is on its way. Claude checks your work about every few hours and writes one here.';
+    $('focus').innerHTML='';$('sugg').innerHTML='';$('feed').innerHTML='<li class="empty" style="border:0">No activity recorded yet.</li>';$('actn').textContent='';$('hist').hidden=true;liveLine();return}
+  $('sum').textContent=SN.summary||'';
+  $('focus').innerHTML=(SN.focus||[]).slice(0,4).map(f=>`<li><b>${esc(PN(f.pid)||f.name||'')}</b><span>${esc(f.text)}</span></li>`).join('')||'<li><span>Nothing in progress.</span></li>';
+  $('sugg').innerHTML=(SN.suggestions||[]).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('');
+  const feed=(SN.activity||[]).slice(0,10);
+  $('actn').textContent=feed.length?'Latest '+feed.length:'';
+  $('feed').innerHTML=feed.map(a=>{const url=/^https:\/\//i.test(a.link||'')?a.link:'';const t=esc(a.title||'');
+    return`<li><time data-ts="${Number(a.ts)||0}">${esc(ago(Number(a.ts)))}</time><p>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>`:t}<small>${esc([KIND[a.kind]||'',PN(a.pid)].filter(Boolean).join(' · '))}</small></p></li>`}).join('')||'<li class="empty" style="border:0">No activity recorded yet.</li>';
+  const h=(SN.history||[]).filter(x=>x&&x.date);
+  $('hist').hidden=!h.length;$('histn').textContent='Past snapshots ('+h.length+')';
+  $('histl').innerHTML=h.map(x=>`<li><time>${esc(pd(x.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}</time><span>${esc(x.summary)}</span></li>`).join('');
+  liveLine();
+}
+function liveLine(){
+  const up=SN&&SN.updatedAt?`Snapshot updated <b data-ts="${Number(SN.updatedAt)}">${esc(ago(Number(SN.updatedAt)))}</b>`:'No snapshot yet';
+  const ev=SN&&SN.everyHours?` · Claude re-checks about every ${Number(SN.everyHours)} hours`:'';
+  $('live').innerHTML=live?`<span class="dot on"></span>Live. ${up}${ev}`:`<span class="dot off"></span>${live===false?'Not live: open this page in Claude to sync.':'Connecting…'} ${SN?up:''}`;
+}
+function snapText(){
+  const L=[];const d=new Date();L.push('Second brain snapshot, '+d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+  if(SN&&SN.summary)L.push('',SN.summary);
+  if(SN&&SN.focus&&SN.focus.length){L.push('','Working on now:');SN.focus.forEach(f=>L.push('- '+(PN(f.pid)||f.name||'')+': '+f.text))}
+  const act=S.projects.filter(p=>p.status==='active');
+  L.push('','Next actions:');act.forEach(p=>{const n=nextOf(p);L.push('- '+p.name+': '+(n?n.text+(n.due?' (due '+n.due+')':''):'no next action set'))});
+  L.push('','Projects:');S.projects.forEach(p=>{const dn=p.actions.filter(a=>a.done).length;L.push('- '+p.name+' ['+STATUS[p.status]+'] '+dn+'/'+p.actions.length+' done'+(p.lastActive?', worked on '+ago(p.lastActive):''))});
+  if(S.inbox.length){L.push('','Inbox:');S.inbox.forEach(i=>L.push('- '+i.text))}
+  return L.join('\n');
+}
+$('copy').addEventListener('click',async()=>{const t=snapText();try{await navigator.clipboard.writeText(t);toast('Snapshot copied')}catch(e){$('stext').value=t;$('sdlg').showModal();$('stext').select()}});
+$('sclose').addEventListener('click',()=>$('sdlg').close());
+setInterval(()=>document.querySelectorAll('[data-ts]').forEach(el=>{const v=ago(Number(el.dataset.ts));if(v&&el.textContent!==v)el.textContent=v}),60000);
+
 function setSync(ok,msg){$('sync').innerHTML=ok?'<b>Saved to your account.</b> Synced across your devices.':esc(msg||'Saved in this browser only.')}
-render();
+render();renderSnap();
 (async()=>{
   try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
-  if(!db){setSync(false,'Saved in this browser only.');return}
+  if(!db){live=false;renderSnap();setSync(false,'Saved in this browser only.');return}
   ref=db.doc('brain/main');
+  db.doc('brain/snapshot').onSnapshot(s=>{if(!s.metadata.fromCache)live=true;SN=s.exists?s.data():null;renderSnap()},()=>{live=false;renderSnap()});
   const timer=setTimeout(()=>{if(!remoteOk)setSync(false,'Can’t reach your account yet; showing the copy in this browser.')},10000);
   ref.onSnapshot(s=>{
     if(s.metadata.hasPendingWrites||dirty||writing)return;
