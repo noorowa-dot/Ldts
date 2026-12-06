@@ -256,6 +256,29 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 @media(max-width:860px){.climb,.pl2,.why,.phead{grid-template-columns:minmax(0,1fr)}.earned{text-align:left}.week{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.addtask{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addtask input{grid-column:1/-1}}
 @media(max-width:600px){.map{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "conn" "ai" "plug" "auto" "tools" "data"}.fd{grid-template-columns:minmax(0,1fr)}.incf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.incf input[name=src]{grid-column:1/-1}.secsum{grid-template-columns:minmax(0,1fr)}#pl-fig{min-height:300px}}
 .tabs{padding:0 max(4vw,16px)}
+.mmleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 12px}
+.mmleg i{display:inline-block;vertical-align:middle;margin-right:6px}
+#mm-fig{min-height:700px}
+.mmfig{border:1px solid var(--line);border-radius:8px}
+#mm-svg text{font:13px "Hanken Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;cursor:pointer}
+#mm-svg .mut{fill:var(--mute)}
+#mm-svg .ed{opacity:.55;transition:opacity .2s}
+#mm-svg .ed.off{stroke:var(--red);stroke-dasharray:4 5;stroke-width:1.2;opacity:.45}
+#mm-svg .nd{cursor:pointer;transition:opacity .2s}
+#mm-svg.focus .ed{opacity:.08}#mm-svg.focus .ed.on{opacity:1}
+#mm-svg.focus .nd{opacity:.25}#mm-svg.focus .nd.on{opacity:1}
+.mmlist{display:none}
+.ur{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:4px}
+.ur small,.tr2 span{display:block;color:var(--mute);font-size:13px}
+.ub{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.ub i{display:block;height:100%;background:var(--ink)}
+.ur b{text-align:right;font-variant-numeric:tabular-nums}
+.tr2{padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:4px}
+.ur.on,.tr2.on{background:var(--yel);color:var(--onyel)}.ur.on small,.tr2.on span{color:var(--onyel)}
+.chips2{display:flex!important;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips2 em{font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:10px;padding:1px 8px;color:var(--ink)}
+.chips2 em.off{border-style:dashed;border-color:var(--red);color:var(--red);text-decoration:line-through}
+@media(max-width:700px){.mmfig{display:none}.mmlist{display:block}}
+
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .secsum p.note{font-size:14px}
 .tabs b,.tabs a{flex:none}
@@ -263,7 +286,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Views"><div class="wrap"><b>Second brain</b><a href="#" data-v="home">Overview</a><a href="#planner" data-v="planner">£1M planner</a><a href="#stack" data-v="stack">Stack &amp; security</a></div></nav>
+<nav class="tabs" aria-label="Views"><div class="wrap"><b>Second brain</b><a href="#" data-v="home">Overview</a><a href="#planner" data-v="planner">£1M planner</a><a href="#stack" data-v="stack">Stack &amp; security</a><a href="#map" data-v="map">Mind map</a></div></nav>
 <div data-view="home">
 <header class="band"><div class="wrap top">
   <div>
@@ -366,6 +389,16 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 </div></section>
 </div>
 
+<div data-view="map" hidden>
+<section class="band"><div class="wrap">
+  <div class="sechead"><h1>Mind map</h1><p id="mm-meta"></p></div>
+  <p class="lede" id="mm-lede" style="margin-bottom:14px">Loading…</p>
+  <div class="mmleg"><span><i class="pw write"></i>Task: size and number = runs a week; green = last run succeeded</span><span>Service: size = runs a week that use it</span><span><i style="width:22px;border-top:2px solid var(--ink)"></i>Uses it</span><span><i style="width:22px;border-top:2px dashed var(--red)"></i>Access granted, never used</span><span>Tap anything to trace it</span></div>
+  <div class="fig mmfig" id="mm-fig"><svg id="mm-svg" role="img" aria-label="Mind map of live scheduled tasks and the services each one uses"></svg></div>
+  <div class="mmlist" id="mm-list"></div>
+  <div class="pl2" style="margin-top:28px"><div><h2>Services by use</h2><p class="note" style="margin:0 0 8px">Runs a week that touch each service</p><div id="mm-svc"></div></div><div><h2>Live tasks</h2><p class="note" style="margin:0 0 8px">Dashed red = connector access you could remove</p><div id="mm-tasks"></div></div></div>
+</div></section>
+</div>
 <div data-view="stack" hidden>
 <section class="band"><div class="wrap">
   <div class="sechead"><h1>Your stack</h1><p id="st-meta"></p></div>
@@ -579,12 +612,12 @@ setInterval(()=>document.querySelectorAll('[data-ts]').forEach(el=>{const v=ago(
 
 function setSync(ok,msg){$('sync').innerHTML=ok?'<b>Saved to your account.</b> Synced across your devices.':esc(msg||'Saved in this browser only.')}
 // ---------- Views (hash routes) ----------
-const VIEWS=['home','planner','stack'];
+const VIEWS=['home','planner','stack','map'];
 let view='home';
 function route(){const h=location.hash.replace('#','');view=VIEWS.includes(h)?h:'home';
   document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==view);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
-  if(view==='planner'){renderPlan();drawClimb()}if(view==='stack'){renderStack();drawWires()}}
+  if(view==='planner'){renderPlan();drawClimb()}if(view==='stack'){renderStack();drawWires()}if(view==='map')renderMap()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 // ---------- Money ----------
@@ -776,11 +809,71 @@ function onSheet(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;B
   render();drawClimb()}
 function watchSheet(){if(!mcp||!PL.sheet||PL.sheet===sheetId)return;if(sheetWatch)sheetWatch();sheetId=PL.sheet;sheetWatch=mcp.watchTool('Google Sheets','get_values',{spreadsheetId:sheetId,range:RANGE},onSheet,{refetchInterval:900000,cache:{staleTime:300000,gcTime:604800000}})}
 async function connectSheet(){if(!mcp||!PL.sheet)return;try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:PL.sheet,range:RANGE});onSheet({type:'data',result:r})}catch(e){onSheet({type:'error',error:e})}}
-function onTrig(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;const arr=Array.isArray(p)?p:Array.isArray(p&&p.data)?p.data:Array.isArray(p&&p.triggers)?p.triggers:null;TRG=arr?arr.filter(t=>t&&t.name).map(t=>({id:String(t.id||''),name:String(t.name),enabled:t.enabled!==false,next_run_at:t.next_run_at||'',last_run:t.last_run||null})):null;trgErr=''}
-  else trgErr=mcpMsg(ev.error,'Claude Code Remote');renderStack()}
+function onTrig(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;const arr=Array.isArray(p)?p:Array.isArray(p&&p.data)?p.data:Array.isArray(p&&p.triggers)?p.triggers:null;TRG=arr?arr.filter(t=>t&&t.name).map(t=>({id:String(t.id||''),name:String(t.name),enabled:t.enabled!==false,next_run_at:t.next_run_at||'',last_run:t.last_run||null,cron:String(t.cron_expression||''),model:String((t.derived_state&&t.derived_state.model)||t.model||''),conns:Array.isArray(t.mcp_connections)?t.mcp_connections.map(c=>String(c&&c.name||'')):[]})):null;trgErr=''}
+  else trgErr=mcpMsg(ev.error,'Claude Code Remote');renderStack();renderMap()}
 async function runTrigger(id,btn){if(!mcp)return;btn.disabled=true;btn.textContent='Starting…';
   try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:id});btn.textContent='Running: updates in a few minutes';toast('Sync started')}
   catch(e){btn.disabled=false;btn.textContent='Run now';toast(e&&e.code==='approval_required'?'Allow the action to run the sync':'Could not start the sync')}}
+
+// ---------- Mind map: live tasks wired to the services they use ----------
+let mmSel='';
+function expandCron(f,min,max){const out=new Set();for(const part of String(f).split(',')){const[r,st]=part.split('/');const step=Math.max(1,parseInt(st||'1',10)||1);let a=min,b=max;
+  if(r!=='*'){const m=r.split('-');a=parseInt(m[0],10);b=m.length>1?parseInt(m[1],10):(st?max:a)}if(!isFinite(a)||!isFinite(b))continue;for(let v=a;v<=b;v+=step)out.add(v===7&&max===7?0:v)}return[...out]}
+function runsPerWeek(expr){const e=String(expr||'').replace(/^CRON_TZ=\S+\s+/,'').trim().split(/\s+/);if(e.length<5)return 0;
+  const m=expandCron(e[0],0,59).length,h=expandCron(e[1],0,23).length,d=e[4]==='*'?7:expandCron(e[4],0,7).length;return m*h*d}
+function mmData(){
+  const S_=(STK&&Array.isArray(STK.services))?STK.services:[];const uses=(STK&&STK.uses)||{};
+  const byConn={};S_.forEach(s=>{if(s.conn)byConn[s.conn]=s.id});
+  const base=(TRG&&TRG.length?TRG:(STK&&STK.tasks)||[]).map(t=>({name:String(t.name),cron:String(t.cron||t.cron_expression||''),model:String(t.model||''),enabled:t.enabled!==false,next:t.next_run_at||'',last:t.last_run||null,id:t.id||'',
+    conns:(t.conns||[]).map(String)}));
+  const tasks=base.map(t=>{const u=(uses[t.name]||[]).filter(id=>S_.some(s=>s.id===id));const att=t.conns.map(c=>byConn[c]).filter(Boolean);
+    return{...t,runs:t.enabled?runsPerWeek(t.cron):0,uses:u,unused:att.filter(id=>!u.includes(id))}});
+  const svc=S_.map(s=>{const users=tasks.filter(t=>t.uses.includes(s.id));return{...s,util:users.reduce((n,t)=>n+t.runs,0),users:users.map(t=>t.name),idle:tasks.filter(t=>t.unused.includes(s.id)).map(t=>t.name)}});
+  return{tasks,svc}}
+const SHORT=n=>n.replace(/^Car page: /,'').replace(/ \(.*\)$/,'').replace(/ \+ post reviews$/,'');
+const KINDC={connector:'var(--ink)',site:'var(--plane)',skill:'var(--yel)',data:'var(--bg)'};
+function stLabel(t){const s=t.last&&t.last.status?String(t.last.status).replace('ROUTINE_RUN_STATUS_','').toLowerCase():'';return s}
+function renderMap(){
+  const svg=$('mm-svg');if(!svg)return;
+  const D=mmData();if(!D.tasks.length||!D.svc.length){$('mm-lede').textContent=STK?'Waiting for your scheduled tasks…':'Loading…';svg.innerHTML='';$('mm-list').innerHTML='';return}
+  const tot=D.tasks.reduce((n,t)=>n+t.runs,0);const top=D.tasks.slice().sort((a,b)=>b.runs-a.runs)[0];const busiest=D.svc.slice().sort((a,b)=>b.users.length-a.users.length||b.util-a.util)[0];
+  const idle=D.tasks.reduce((n,t)=>n+t.unused.length,0);const unusedSvc=D.svc.filter(s=>!s.util&&s.kind==='connector');
+  $('mm-lede').textContent=`${D.tasks.length} live tasks run about ${tot} times a week. ${SHORT(top.name)} is ${Math.round(top.runs/Math.max(1,tot)*100)}% of those runs. ${busiest.name} feeds ${busiest.users.length} of ${D.tasks.length} tasks.`+(idle?` ${idle} connector grants are attached to tasks that never use them.`:'');
+  $('mm-meta').textContent=TRG?'Live from your scheduled tasks':'Saved copy: open in Claude for live tasks';
+  // tables
+  const mx=Math.max(1,...D.svc.map(s=>s.util));
+  $('mm-svc').innerHTML=D.svc.slice().sort((a,b)=>b.util-a.util||b.users.length-a.users.length).map(s=>`<div class="ur" data-n="s:${esc(s.id)}"><span class="un">${esc(s.name)}<small>${s.users.length?esc(s.users.map(SHORT).join(', ')):'No live task uses it'}${s.idle.length?` · attached unused on ${s.idle.length}`:''}</small></span><span class="ub"><i style="width:${s.util/mx*100}%"></i></span><b>${s.util}</b></div>`).join('');
+  $('mm-tasks').innerHTML=D.tasks.slice().sort((a,b)=>b.runs-a.runs).map(t=>{const nx=t.next?new Date(t.next):null;const st=stLabel(t);
+    return`<div class="tr2" data-n="t:${esc(t.name)}"><b>${esc(SHORT(t.name))}</b><span>${t.runs} ${t.runs===1?'run':'runs'} a week${t.model?' · '+esc(t.model.replace('claude-','').replace(/-(\d)-(\d)$/,' $1.$2')):''}</span><span>${nx?'Next '+esc(nx.toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})):''}${st?' · last run '+esc(st):' · not run yet'}</span><span class="chips2">${t.uses.map(id=>`<em>${esc((D.svc.find(s=>s.id===id)||{}).name||id)}</em>`).join('')}${t.unused.map(id=>`<em class="off">${esc((D.svc.find(s=>s.id===id)||{}).name||id)}</em>`).join('')}</span></div>`}).join('');
+  $('mm-list').innerHTML=$('mm-tasks').innerHTML;
+  drawMap(D);
+}
+function drawMap(D){
+  const s=$('mm-svg');if(!s||view!=='map')return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H||W<640){s.innerHTML='';return}
+  const cx=W/2,cy=H/2,R2=Math.min(W/2-185,H/2-62),R1=R2*0.56,n=D.svc.length;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/n;const sp={};D.svc.forEach((v,i)=>{const a=ang(i);sp[v.id]={x:cx+R2*Math.cos(a),y:cy+R2*Math.sin(a),a,r:7+Math.sqrt(v.util)*2.4,v}});
+  // task angles: circular mean of the services they use, then spread
+  let T=D.tasks.map(t=>{let x=0,y=0;t.uses.forEach(id=>{x+=Math.cos(sp[id].a);y+=Math.sin(sp[id].a)});return{t,a:(x||y)?Math.atan2(y,x):0}}).sort((p,q)=>p.a-q.a);
+  const gap=Math.min(2*Math.PI/T.length,0.95);for(let k=0;k<4;k++)for(let i=0;i<T.length;i++){const j=(i+1)%T.length;let d=T[j].a-T[i].a;if(j===0)d+=2*Math.PI;if(d<gap){const m=(gap-d)/2;T[i].a-=m;T[j].a+=m}}
+  const tp={};T.forEach(o=>{tp[o.t.name]={x:cx+R1*Math.cos(o.a),y:cy+R1*Math.sin(o.a),a:o.a,r:12+Math.sqrt(o.t.runs)*3.2,t:o.t}});
+  let e='',nodes='';
+  T.forEach(o=>{const p=tp[o.t.name];e+=`<path class="ed" data-a="c" data-b="t:${esc(o.t.name)}" d="M${cx},${cy}L${p.x},${p.y}" stroke-width="1.2"/>`;
+    o.t.uses.forEach(id=>{const q=sp[id];const mx=(p.x+q.x)/2+(cy-(p.y+q.y)/2)*0.12,my=(p.y+q.y)/2-(cx-(p.x+q.x)/2)*0.12;e+=`<path class="ed" data-a="t:${esc(o.t.name)}" data-b="s:${esc(id)}" d="M${p.x},${p.y}Q${mx},${my} ${q.x},${q.y}" stroke-width="${(1+Math.log2(1+o.t.runs)*0.7).toFixed(2)}"/>`});
+    o.t.unused.forEach(id=>{const q=sp[id];e+=`<path class="ed off" data-a="t:${esc(o.t.name)}" data-b="s:${esc(id)}" d="M${p.x},${p.y}L${q.x},${q.y}"/>`})});
+  D.svc.forEach(v=>{const q=sp[v.id];const c=Math.cos(q.a),sn=Math.sin(q.a),anc=c>0.25?'start':c<-0.25?'end':'middle';const lx=anc==='middle'?q.x:q.x+(q.r+9)*c,ly=anc==='middle'?(sn<0?q.y-q.r-26:q.y+q.r+18):q.y+(q.r+9)*sn-2;
+    nodes+=`<g class="nd" data-n="s:${esc(v.id)}" tabindex="0"><circle cx="${q.x}" cy="${q.y}" r="${q.r}" fill="${KINDC[v.kind]||'var(--plane)'}" stroke="var(--ink)" stroke-width="${v.util?1.5:1}" ${v.util?'':'stroke-dasharray="3 3"'}/><text x="${lx}" y="${ly}" text-anchor="${anc}" font-weight="600">${esc(v.name)}</text><text x="${lx}" y="${ly+16}" text-anchor="${anc}" class="mut">${v.util?v.util+' runs/wk':'unused'}</text></g>`});
+  T.forEach(o=>{const p=tp[o.t.name];const st=stLabel(o.t);const fill=st==='succeeded'?'#1f9d55':st&&st!=='running'?'var(--red)':'var(--mute)';
+    nodes+=`<g class="nd" data-n="t:${esc(o.t.name)}" tabindex="0"><circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${fill}" stroke="var(--bg)" stroke-width="3"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="#fff" style="stroke:none" font-weight="700">${o.t.runs}</text>${(()=>{const c=Math.cos(p.a),sn=Math.sin(p.a),anc=c>0.3?'start':c<-0.3?'end':'middle';const lx=anc==='middle'?p.x:p.x+(p.r+8)*c,ly=anc==='middle'?(sn<0?p.y-p.r-10:p.y+p.r+18):p.y+(p.r+8)*sn+4;return`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-weight="600">${esc(SHORT(o.t.name))}</text>`})()}</g>`});
+  nodes+=`<g class="nd" data-n="c"><circle cx="${cx}" cy="${cy}" r="30" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-weight="700" fill="var(--onyel)" style="stroke:none">Claude</text><text x="${cx}" y="${cy+14}" text-anchor="middle" fill="var(--onyel)" style="stroke:none" font-size="12">${D.tasks.reduce((n,t)=>n+t.runs,0)}/wk</text></g>`;
+  s.innerHTML=`<g fill="none" stroke="var(--ink)">${e}</g>${nodes}`;mmFocus();
+}
+function mmFocus(){const s=$('mm-svg');if(!s)return;s.classList.toggle('focus',!!mmSel);
+  s.querySelectorAll('.ed').forEach(p=>p.classList.toggle('on',!!mmSel&&(p.dataset.a===mmSel||p.dataset.b===mmSel)));
+  const lit=new Set([mmSel]);s.querySelectorAll('.ed.on').forEach(p=>{lit.add(p.dataset.a);lit.add(p.dataset.b)});
+  s.querySelectorAll('.nd').forEach(g=>g.classList.toggle('on',lit.has(g.dataset.n)));
+  document.querySelectorAll('#mm-svc .ur,#mm-tasks .tr2').forEach(r=>r.classList.toggle('on',lit.has(r.dataset.n)&&!!mmSel))}
+document.addEventListener('click',e=>{const g=e.target.closest('#mm-svg .nd,#mm-svc .ur,#mm-tasks .tr2');if(!g)return;mmSel=mmSel===g.dataset.n?'':g.dataset.n;mmFocus()});
+const mmRO=new ResizeObserver(()=>{if(view==='map')renderMap()});mmRO.observe($('mm-svg'));
 
 // overview link + boot
 document.querySelector('.tabs')&&route();
@@ -799,7 +892,7 @@ render();renderSnap();
   ref=db.doc('brain/main');
   planRef=db.doc('brain/plan');
   planRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites||pDirty||pWriting)return;if(s.exists){PL=cleanPlan(s.data());try{localStorage.setItem(LS+'-plan',JSON.stringify(PL))}catch(e){}render();renderPlan();drawClimb();renderStack();watchSheet()}},()=>{planRef=null});
-  db.doc('brain/stack').onSnapshot(s=>{STK=s.exists?s.data():null;renderStack()},()=>{});
+  db.doc('brain/stack').onSnapshot(s=>{STK=s.exists?s.data():null;renderStack();renderMap()},()=>{});
   db.doc('brain/security').onSnapshot(s=>{SEC=s.exists?s.data():null;renderStack()},()=>{});
   db.doc('brain/snapshot').onSnapshot(s=>{if(!s.metadata.fromCache)live=true;SN=s.exists?s.data():null;renderSnap()},()=>{live=false;renderSnap()});
   const timer=setTimeout(()=>{if(!remoteOk)setSync(false,'Can’t reach your account yet; showing the copy in this browser.')},10000);
