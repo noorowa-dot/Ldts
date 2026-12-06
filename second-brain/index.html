@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Brain</title>
+<title>Jarvis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Oxanium:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a personal operating board, dense and calm
    IDEA an architect's project wall: one pinned "do next" sheet, then a drawer of project sheets
@@ -283,10 +283,119 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 .secsum p.note{font-size:14px}
 .tabs b,.tabs a{flex:none}
 @media(max-width:600px){.tabs b{display:none}}
+/* JARVIS skin (Noor asked for a Jarvis dashboard): one night palette in both themes
+   IDEA a head-up display: a reactor ring of live gauges, panels of readouts, a console to talk to
+   PICTURE the reactor ring: money, today, automations, security as concentric arcs around a live clock
+   COLOUR deep space #03070c, glass panels, cyan #3fe0ff light, green for healthy, amber and red only for alerts
+   TYPE Oxanium for display and figures + IBM Plex Sans for text */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#03070c;--ink:#d9f6ff;--mute:#7fa3b3;--plane:#0a1824;--soft:#0d1f2d;--line:rgba(63,224,255,.2);--yel:#3fe0ff;--onyel:#00141c;--red:#ff5d6c;--cy:#3fe0ff;--gr:#3dffa2;--am:#ffb547;--glow:0 0 0 1px rgba(63,224,255,.25),0 0 24px rgba(63,224,255,.08)}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,rgba(63,224,255,.12),transparent 60%),linear-gradient(rgba(63,224,255,.035) 1px,transparent 1px) 0 0/100% 32px,var(--bg)}
+h1,h2,h3,.tabs b,.stats b,.earned b,.result b,.bdg b,.ur b{font-family:Oxanium,"IBM Plex Sans",sans-serif;letter-spacing:.01em}
+h1{color:#fff;text-shadow:0 0 18px rgba(63,224,255,.35)}
+.tabs{background:rgba(3,7,12,.85);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+.tabs b{color:var(--cy);text-shadow:0 0 12px rgba(63,224,255,.6);letter-spacing:.18em}
+.tabs a[aria-current=page]{background:rgba(63,224,255,.12);color:var(--cy);box-shadow:inset 0 -2px 0 var(--cy)}
+button{background:transparent;border-color:rgba(63,224,255,.45);color:var(--ink)}
+button:hover{background:rgba(63,224,255,.1)}
+button.pri{background:var(--cy);color:var(--onyel);border-color:var(--cy);box-shadow:0 0 16px rgba(63,224,255,.35)}
+input[type=text],input[type=url],input[type=date],input[type=search],input[type=number],select,textarea{background:rgba(10,24,36,.8);border-color:var(--line);color:var(--ink)}
+.card,.grp,.levers,.inbox,.why,.honest,#pl-fig,.mmfig,.fd,.day{box-shadow:var(--glow)}
+.card,.grp,.levers{background:rgba(10,24,36,.55);border-color:rgba(63,224,255,.25)}
+.snap,.inbox,.why{background:rgba(10,24,36,.6)}
+.hub{background:linear-gradient(160deg,#0f3446,#071722);color:var(--ink);box-shadow:0 0 30px rgba(63,224,255,.25);border:1px solid var(--cy)}
+.top{border-bottom-color:var(--line)}
+.next{border-top-color:var(--cy)}
+.week{border-top-color:var(--cy)}
+.meter i,.ub i{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.sv-medium{background:var(--am)}.fd .sev.sv-medium{color:#1a1000}
+.pw.write{background:var(--cy)}
+/* JARVIS home */
+.jv{padding-top:22px}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.jhi{font:600 clamp(26px,3vw,36px)/1.1 Oxanium,sans-serif;margin:0;color:#fff;text-shadow:0 0 18px rgba(63,224,255,.4)}
+.jdate{margin:6px 0 16px;color:var(--mute)}
+.jpanel{border:1px solid rgba(63,224,255,.28);border-radius:10px;padding:14px 16px;margin-bottom:16px;background:rgba(10,24,36,.55);box-shadow:var(--glow);position:relative}
+.jpanel::before{content:"";position:absolute;left:12px;top:-1px;width:42px;height:2px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.jpanel h2{font-size:15px;color:var(--cy);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.jpanel p{margin:0 0 10px;font-size:15.5px}
+.jbtns{display:flex;gap:8px;flex-wrap:wrap}
+.jpri{list-style:none;margin:0;padding:0}
+.jpri li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;align-items:start;padding:7px 0;border-top:1px solid var(--line)}
+.jpri .ck{width:20px;height:20px;margin:2px 6px;border-width:2px;color:var(--cy)}
+.jpri small{display:block;color:var(--mute);font-size:13px}
+.jpri .late{color:var(--am);font-weight:600}
+.jcore{position:relative}
+#j-fig{aspect-ratio:1/1;min-height:0;width:100%;max-width:560px;margin:0 auto}
+#j-svg text{font-family:Oxanium,sans-serif;fill:var(--ink)}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.spin2{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.jread div{border-left:3px solid var(--c);padding:4px 10px;background:rgba(10,24,36,.5)}
+.jread b{display:block;font:600 19px/1.2 Oxanium,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.jread span{font-size:13px;color:var(--mute)}
+.jsys{list-style:none;margin:0 0 10px;padding:0}
+.jsys li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.jsys small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.dotx{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.dotx.ok{background:var(--gr);box-shadow:0 0 8px var(--gr)}.dotx.bad{background:var(--red);box-shadow:0 0 8px var(--red)}.dotx.wait{background:var(--am)}
+.jmoney{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jmoney div{background:rgba(63,224,255,.06);border-radius:6px;padding:8px 10px}
+.jmoney b{display:block;font:600 20px/1.2 Oxanium,sans-serif;color:#fff}
+.jmoney span{font-size:12.5px;color:var(--mute)}
+.jcon{margin-top:16px;border:1px solid var(--cy);border-radius:12px;padding:14px;background:rgba(5,14,22,.85);box-shadow:0 0 30px rgba(63,224,255,.15)}
+.jlog{max-height:300px;overflow-y:auto;display:grid;gap:8px;margin-bottom:12px;padding-right:4px}
+.jm{max-width:85%;padding:9px 13px;border-radius:10px;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.jm.you{justify-self:end;background:rgba(63,224,255,.14);border:1px solid rgba(63,224,255,.3)}
+.jm.ai{justify-self:start;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.jm.ai::before{content:"JARVIS";display:block;font:600 11px Oxanium,sans-serif;letter-spacing:.2em;color:var(--cy);margin-bottom:3px}
+.jm.sys{justify-self:center;font-size:13px;color:var(--mute);background:none;padding:2px}
+#j-form{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:8px;align-items:center}
+#j-in{min-height:48px;font-size:16px;border-color:rgba(63,224,255,.5)}
+#j-mic{min-height:48px;padding:0;display:grid;place-items:center;border-radius:50%;width:48px}
+#j-mic.on{background:var(--red);border-color:var(--red);box-shadow:0 0 18px var(--red)}
+#j-mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+#j-voice[aria-pressed=false]{opacity:.6}
+.jtiny{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:13px;color:var(--mute)}
+.jtiny select{min-height:32px;width:auto;font-size:13px;padding:2px 6px}
+.jtiny button{min-height:32px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.spin,.spin2{animation:none}}
+@media(max-width:1020px){.jgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jcore{grid-column:1/-1;grid-row:1}}
+@media(max-width:640px){.jgrid{grid-template-columns:minmax(0,1fr)}#j-form{grid-template-columns:48px minmax(0,1fr) auto}#j-voice{display:none}}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Views"><div class="wrap"><b>Second brain</b><a href="#" data-v="home">Overview</a><a href="#planner" data-v="planner">£1M planner</a><a href="#stack" data-v="stack">Stack &amp; security</a><a href="#map" data-v="map">Mind map</a></div></nav>
+<nav class="tabs" aria-label="Views"><div class="wrap"><b>JARVIS</b><a href="#" data-v="jarvis">Jarvis</a><a href="#projects" data-v="home">Projects</a><a href="#planner" data-v="planner">£1M planner</a><a href="#stack" data-v="stack">Stack &amp; security</a><a href="#map" data-v="map">Mind map</a></div></nav>
+<div data-view="jarvis" hidden>
+<section class="band jv"><div class="wrap">
+  <div class="jgrid">
+    <div>
+      <p class="jhi" id="j-hi">Good evening, Noor.</p>
+      <p class="jdate" id="j-date"></p>
+      <div class="jpanel"><h2>Briefing</h2><p id="j-brief">Gathering your briefing…</p><div class="jbtns"><button type="button" id="j-speak">Speak briefing</button></div></div>
+      <div class="jpanel"><h2>Priorities</h2><ul class="jpri" id="j-pri"></ul></div>
+    </div>
+    <div class="jcore">
+      <div class="fig" id="j-fig"><svg id="j-svg" role="img" aria-label="Reactor ring of live gauges: money toward one million, today's tasks, automations health and security"></svg></div>
+      <div class="jread" id="j-read"></div>
+  <div class="jcon">
+      <div class="jlog" id="j-log" aria-live="polite"></div>
+      <form id="j-form" autocomplete="off">
+        <button type="button" id="j-mic" aria-label="Talk to Jarvis" title="Tap to talk, tap again to send"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <input type="text" id="j-in" placeholder="Ask Jarvis, or tell him what to do" aria-label="Message to Jarvis">
+        <button type="button" id="j-voice" aria-pressed="true">Voice on</button>
+        <button class="pri" type="submit" id="j-send">Send</button>
+      </form>
+      <div class="jtiny"><span id="j-status">Connecting…</span><label>Voice <select id="j-vsel" aria-label="Jarvis voice"><option value="rounded">Rounded</option><option value="glassy">Glassy</option><option value="buttery">Buttery</option><option value="airy">Airy</option></select></label><button type="button" id="j-clear">Clear chat</button><span>Try: “What should I do first?”, “Add call three dealers to Broker Desk tomorrow”, “Log £400 from a deal”.</span></div>
+    </div>
+      </div>
+    <div>
+      <div class="jpanel"><h2>Systems</h2><ul class="jsys" id="j-sys"></ul><button type="button" id="j-sync">Run sync now</button></div>
+      <div class="jpanel"><h2>Money</h2><div class="jmoney" id="j-money"></div></div>
+    </div>
+  </div>
+</div></section>
+</div>
 <div data-view="home">
 <header class="band"><div class="wrap top">
   <div>
@@ -499,6 +608,7 @@ function draw(){
   const list=S.projects.filter(p=>(filter==='all'||p.status===filter)&&(!q||[p.name,p.area,p.goal,p.notes,...p.actions.map(a=>a.text)].join(' ').toLowerCase().includes(q)));
   $('grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${q?'No project matches “'+esc(query)+'”.':'No '+(filter==='all'?'':STATUS[filter].toLowerCase()+' ')+'projects.'}</p>`;
   if(view==='planner')renderPlan();
+  if(view==='jarvis')renderJarvis();
 }
 
 function card(p){
@@ -590,6 +700,7 @@ function renderSnap(){
   $('hist').hidden=!h.length;$('histn').textContent='Past snapshots ('+h.length+')';
   $('histl').innerHTML=h.map(x=>`<li><time>${esc(pd(x.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}</time><span>${esc(x.summary)}</span></li>`).join('');
   liveLine();
+  if(view==='jarvis')renderJarvis();
 }
 function liveLine(){
   const up=SN&&SN.updatedAt?`Snapshot updated <b data-ts="${Number(SN.updatedAt)}">${esc(ago(Number(SN.updatedAt)))}</b>`:'No snapshot yet';
@@ -612,12 +723,12 @@ setInterval(()=>document.querySelectorAll('[data-ts]').forEach(el=>{const v=ago(
 
 function setSync(ok,msg){$('sync').innerHTML=ok?'<b>Saved to your account.</b> Synced across your devices.':esc(msg||'Saved in this browser only.')}
 // ---------- Views (hash routes) ----------
-const VIEWS=['home','planner','stack','map'];
+const VIEWS=['jarvis','home','planner','stack','map'];
 let view='home';
-function route(){const h=location.hash.replace('#','');view=VIEWS.includes(h)?h:'home';
+function route(){const h=location.hash.replace('#','');view=h==='projects'?'home':VIEWS.includes(h)&&h!=='home'?h:'jarvis';
   document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==view);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
-  if(view==='planner'){renderPlan();drawClimb()}if(view==='stack'){renderStack();drawWires()}if(view==='map')renderMap()}
+  if(view==='planner'){renderPlan();drawClimb()}if(view==='stack'){renderStack();drawWires()}if(view==='map')renderMap();if(view==='jarvis')renderJarvis()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 // ---------- Money ----------
@@ -810,7 +921,7 @@ function onSheet(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;B
 function watchSheet(){if(!mcp||!PL.sheet||PL.sheet===sheetId)return;if(sheetWatch)sheetWatch();sheetId=PL.sheet;sheetWatch=mcp.watchTool('Google Sheets','get_values',{spreadsheetId:sheetId,range:RANGE},onSheet,{refetchInterval:900000,cache:{staleTime:300000,gcTime:604800000}})}
 async function connectSheet(){if(!mcp||!PL.sheet)return;try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:PL.sheet,range:RANGE});onSheet({type:'data',result:r})}catch(e){onSheet({type:'error',error:e})}}
 function onTrig(ev){if(ev.type==='data'){const p=ev.result&&ev.result.payload;const arr=Array.isArray(p)?p:Array.isArray(p&&p.data)?p.data:Array.isArray(p&&p.triggers)?p.triggers:null;TRG=arr?arr.filter(t=>t&&t.name).map(t=>({id:String(t.id||''),name:String(t.name),enabled:t.enabled!==false,next_run_at:t.next_run_at||'',last_run:t.last_run||null,cron:String(t.cron_expression||''),model:String((t.derived_state&&t.derived_state.model)||t.model||''),conns:Array.isArray(t.mcp_connections)?t.mcp_connections.map(c=>String(c&&c.name||'')):[]})):null;trgErr=''}
-  else trgErr=mcpMsg(ev.error,'Claude Code Remote');renderStack();renderMap()}
+  else trgErr=mcpMsg(ev.error,'Claude Code Remote');renderStack();renderMap();if(view==='jarvis')renderJarvis()}
 async function runTrigger(id,btn){if(!mcp)return;btn.disabled=true;btn.textContent='Starting…';
   try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:id});btn.textContent='Running: updates in a few minutes';toast('Sync started')}
   catch(e){btn.disabled=false;btn.textContent='Run now';toast(e&&e.code==='approval_required'?'Allow the action to run the sync':'Could not start the sync')}}
@@ -875,6 +986,165 @@ function mmFocus(){const s=$('mm-svg');if(!s)return;s.classList.toggle('focus',!
 document.addEventListener('click',e=>{const g=e.target.closest('#mm-svg .nd,#mm-svc .ur,#mm-tasks .tr2');if(!g)return;mmSel=mmSel===g.dataset.n?'':g.dataset.n;mmFocus()});
 const mmRO=new ResizeObserver(()=>{if(view==='map')renderMap()});mmRO.observe($('mm-svg'));
 
+// ---------- JARVIS ----------
+let JS=null,JT=null,JD=null,jBusy=false,jCtl=null,jVoice=true,jBase='';
+let JLOG=[];try{JLOG=JSON.parse(localStorage.getItem(LS+'-jlog')||'[]').filter(m=>m&&typeof m.text==='string').slice(-30)}catch(e){}
+try{jVoice=localStorage.getItem(LS+'-jvoice')!=='off'}catch(e){}
+const jSave=()=>{try{localStorage.setItem(LS+'-jlog',JSON.stringify(JLOG.slice(-30)))}catch(e){}};
+const hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function jPriorities(){const rows=[];const soon=new Date(pd(today()).getTime()+3*864e5);
+  S.projects.filter(p=>p.status==='active').forEach(p=>p.actions.forEach(a=>{if(a.done)return;if(a===nextOf(p)||(a.due&&pd(a.due)<=soon)||a.day===today())rows.push({p,a})}));
+  const k=x=>x.a.day===today()?'0':(x.a.due||'9999');rows.sort((x,y)=>k(x)<k(y)?-1:k(x)>k(y)?1:0);return rows}
+function jStats(){
+  const T=PL.target||1e6,e=earned();
+  const todays=[];S.projects.forEach(p=>p.actions.forEach(a=>{if(a.day===today())todays.push(a)}));
+  const tasks=TRG&&TRG.length?TRG:(STK&&STK.tasks)||[];
+  const st=t=>t.last_run&&t.last_run.status?String(t.last_run.status).replace('ROUTINE_RUN_STATUS_',''):'';
+  const bad=tasks.filter(t=>{const s=st(t);return s&&s!=='SUCCEEDED'&&s!=='RUNNING'}).length;
+  const F=(SEC&&SEC.findings||[]).filter(f=>f&&f.id&&f.sev!=='pass');const open=F.filter(f=>!PL.secDone[f.id]);const hi=open.filter(f=>f.sev==='high').length;
+  return{e,T,mp:Math.min(1,e/T),td:todays.filter(a=>a.done).length,tt:todays.length,auto:tasks.length,bad,ok:tasks.length-bad,secOpen:open.length,secHi:hi,secTot:F.length}}
+function drawReactor(){
+  const s=$('j-svg');if(!s||view!=='jarvis')return;const W=s.clientWidth;if(!W)return;const c=W/2,R=W*0.47;const k=jStats();const now=new Date();
+  const ring=(r,p,col,w,id)=>`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(63,224,255,.12)" stroke-width="${w}"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(.6,p*100).toFixed(1)} 100" transform="rotate(-90 ${c} ${c})" style="filter:drop-shadow(0 0 6px ${col})"/>`;
+  let ticks='';for(let i=0;i<120;i++){const a=i*3*Math.PI/180,l=i%10?5:12;ticks+=`<line x1="${c+R*Math.cos(a)}" y1="${c+R*Math.sin(a)}" x2="${c+(R-l)*Math.cos(a)}" y2="${c+(R-l)*Math.sin(a)}"/>`}
+  const secCol=k.secHi?'var(--red)':k.secOpen?'var(--am)':'var(--gr)';
+  const alerts=(k.bad?1:0)+(k.secHi?1:0);
+  s.innerHTML=`<g class="spin" stroke="rgba(63,224,255,.55)" stroke-width="1.2">${ticks}</g>
+  <g class="spin2"><circle cx="${c}" cy="${c}" r="${R*0.9}" fill="none" stroke="var(--cy)" stroke-width="2" pathLength="100" stroke-dasharray="7 18 2 23" opacity=".7"/></g>
+  ${ring(R*0.8,k.mp,'var(--cy)',W*0.028)}${ring(R*0.68,k.tt?k.td/k.tt:0,'var(--gr)',W*0.024)}${ring(R*0.57,k.auto?k.ok/k.auto:0,'#9ad8ff',W*0.02)}${ring(R*0.47,k.secTot?1-k.secOpen/k.secTot:1,secCol,W*0.017)}
+  <circle cx="${c}" cy="${c}" r="${R*0.36}" fill="url(#jg)" stroke="var(--cy)" stroke-width="1.5"/>
+  <defs><radialGradient id="jg"><stop offset="0" stop-color="#3fe0ff" stop-opacity=".35"/><stop offset=".7" stop-color="#0a2a3a" stop-opacity=".9"/><stop offset="1" stop-color="#03070c"/></radialGradient></defs>
+  <text id="j-clock" x="${c}" y="${c+W*0.012}" text-anchor="middle" font-size="${W*0.11}" font-weight="600" fill="#fff" style="filter:drop-shadow(0 0 10px rgba(63,224,255,.8))">${hhmm(now)}</text>
+  <text x="${c}" y="${c+W*0.075}" text-anchor="middle" font-size="${Math.max(11,W*0.026)}" letter-spacing="3" fill="${alerts?'var(--am)':'var(--cy)'}">${alerts?alerts+(alerts>1?' ALERTS':' ALERT'):'ALL SYSTEMS NOMINAL'}</text>`;
+  $('j-read').innerHTML=[
+    ['var(--cy)',money(k.e)+' of '+short(k.T),Math.round(k.mp*1000)/10+'% to your goal'],
+    ['var(--gr)',k.td+' of '+k.tt,k.tt?'tasks done today':'nothing planned today'],
+    ['#9ad8ff',k.ok+' of '+k.auto,'automations healthy'],
+    [secCol,String(k.secOpen),k.secHi?k.secHi+' security fixes urgent':'security items open']
+  ].map(([c,b,s])=>`<div style="--c:${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+const jRO=new ResizeObserver(()=>drawReactor());
+function renderJarvis(){
+  if(!$('j-hi'))return;const now=new Date(),h=now.getHours();
+  $('j-hi').textContent=(h<5?'Working late':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Noor.';
+  $('j-date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('j-brief').textContent=SN&&SN.summary?SN.summary:'No briefing yet. The sync writes one every few hours.';
+  const pr=jPriorities().slice(0,6);
+  $('j-pri').innerHTML=pr.map(x=>{const d=dueLabel(x.a.due);return`<li><input type="checkbox" class="ck" data-done="${esc(x.p.id)}|${esc(x.a.id)}" aria-label="Done: ${esc(x.a.text)}"><span>${esc(x.a.text)}<small>${esc(x.p.name)}${x.a.day===today()?' · planned today':''}${d?` · <span class="${d.late?'late':''}">${esc(d.t)}</span>`:''}</small></span></li>`}).join('')||'<li><span></span><span class="note">Nothing queued. Ask Jarvis to plan your day.</span></li>';
+  const tasks=TRG&&TRG.length?TRG:(STK&&STK.tasks)||[];
+  const st=t=>t.last_run&&t.last_run.status?String(t.last_run.status).replace('ROUTINE_RUN_STATUS_',''):'';
+  const rel=iso=>{if(!iso)return'';const m=Math.round((new Date(iso)-Date.now())/6e4);return m<=0?'due':m<60?'in '+m+' min':m<1440?'in '+Math.round(m/60)+' h':'in '+Math.round(m/1440)+' d'};
+  $('j-sys').innerHTML=tasks.map(t=>{const s=st(t);return`<li><i class="dotx ${!s?'wait':s==='SUCCEEDED'||s==='RUNNING'?'ok':'bad'}"></i><span>${esc(SHORT(t.name))}</span><small>${esc(rel(t.next_run_at))}</small></li>`}).join('')+
+    `<li><i class="dotx ${BD?'ok':'wait'}"></i><span>Deal sheet link</span><small>${BD?'live':'waiting'}</small></li><li><i class="dotx ${JS?'ok':'wait'}"></i><span>Jarvis brain</span><small>${JS?'online':'offline'}</small></li><li><i class="dotx ${JT?'ok':'wait'}"></i><span>Voice</span><small>${JT?'ready':'text only'}</small></li>`;
+  const P_=project();
+  $('j-money').innerHTML=[[money(earned()),'earned'],[money(BD?BD.pipe:0),'in the pipeline'],[String(BD?BD.month:0),'deals this month'],[P_.hit>0?P_.at(P_.hit).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'30+ yrs','£1M at this pace']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  jRender();drawReactor();
+}
+function jRender(){const el=$('j-log');if(!el)return;
+  el.innerHTML=(JLOG.length?JLOG:[{who:'ai',text:'Online and listening, Noor. Ask me anything about your projects, or tell me what to add, plan or tick off.'}]).map(m=>`<div class="jm ${m.who==='you'?'you':m.who==='sys'?'sys':'ai'}">${esc(m.text)}</div>`).join('');el.scrollTop=el.scrollHeight}
+function jPush(who,text){JLOG.push({who,text:String(text||'')});JLOG=JLOG.slice(-30);jSave();jRender()}
+function jStatus(t){const e=$('j-status');if(e)e.textContent=t}
+
+// what Jarvis knows each turn
+function jContext(){const k=jStats();const P_=project();
+  const pj=S.projects.filter(p=>p.status!=='done').map(p=>`- [${p.status}] ${p.name}${p.goal?' (goal: '+p.goal+')':''}${p.lastNote?'; latest: '+p.lastNote:''}\n`+p.actions.filter(a=>!a.done).slice(0,6).map(a=>`    * ${a.text}${a.day?' [planned '+a.day+']':''}${a.due?' [due '+a.due+']':''}`).join('\n')).join('\n');
+  const autos=(TRG&&TRG.length?TRG:(STK&&STK.tasks)||[]).map(t=>`- ${t.name}: next ${t.next_run_at||'?'}; last ${t.last_run&&t.last_run.status||'none'}`).join('\n');
+  const sec=(SEC&&SEC.findings||[]).filter(f=>f.sev!=='pass'&&!PL.secDone[f.id]).map(f=>`- [${f.sev}] ${f.title}`).join('\n');
+  return`Now: ${new Date().toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Today is ${today()}.
+Goal: £${PL.target.toLocaleString('en-GB')} by ${PL.by}. Earned so far £${Math.round(earned())}. Broker Desk: ${BD?`£${Math.round(BD.pipe)} in pipeline across ${BD.pipeN} deals, ${BD.month} deals this month`:'not loaded'}. Planner levers: £${PL.net} net per deal, ${PL.start} deals this month, +${PL.add} deals each month, £${PL.oth}/month other income; at this pace £1M in ${P_.hit>0?P_.at(P_.hit).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'over 30 years'}.
+Today's planned tasks: ${k.tt} (${k.td} done).
+Latest briefing: ${SN&&SN.summary||'none'}
+Projects and open tasks:
+${pj}
+Inbox: ${S.inbox.map(i=>i.text).join(' | ')||'empty'}
+Automations:
+${autos}
+Open security items:
+${sec||'none'}`}
+const JRULES=`You are Jarvis, the assistant built into Noor's Second Brain dashboard. Noor lives in London, runs a car finance broker business (Broker Desk), a faceless Instagram car page (CarCodex) run by scheduled AI tasks, and is working toward earning £1,000,000. Speak like a calm, capable British assistant with a light touch of dry wit: short, plain sentences, never more than 3 sentences unless Noor asks for detail, no lists unless asked, no emoji, never em dashes. Use only the facts in the context; never invent numbers, deals or results. Money talk is planning, not financial advice; CarCodex never promotes finance.
+You can change the dashboard by returning actions. Reply with ONLY one JSON object, no other text:
+{"say": "what you say to Noor (it is also read aloud)", "actions": [ ... ]}
+Allowed actions (use exact project names from the context; days are YYYY-MM-DD, "today" or "tomorrow"):
+{"type":"add_task","project":"<project name>","text":"<task>","day":"<optional day to plan it>","due":"<optional due date>"}
+{"type":"complete_task","match":"<words from the task text>"}
+{"type":"plan_task","match":"<words from the task text>","day":"<day>"}
+{"type":"capture","text":"<idea or note for the inbox>"}
+{"type":"log_income","amount":<number in pounds>,"source":"<where from>"}
+{"type":"open_view","view":"jarvis|projects|planner|stack|map"}
+{"type":"run_sync"}
+Only include actions Noor asked for or clearly agreed to. For questions, answer with "actions": []. If something is ambiguous, ask one short question instead of acting.`;
+
+function jDay(v){v=String(v||'').toLowerCase().trim();if(!v)return'';const t=pd(today());if(v==='today')return today();if(v==='tomorrow')return iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1));
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const wd=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].indexOf(v);if(wd>=0){let d=(wd-t.getDay()+7)%7||7;return iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+d))}return''}
+function jFindProject(n){n=String(n||'').toLowerCase().trim();if(!n)return null;return S.projects.find(p=>p.name.toLowerCase()===n)||S.projects.find(p=>p.name.toLowerCase().includes(n)||n.includes(p.name.toLowerCase().split(':')[0].trim()))||S.projects.find(p=>n.split(/\s+/).some(w=>w.length>3&&p.name.toLowerCase().includes(w)))||null}
+function jFindAction(m){m=String(m||'').toLowerCase().trim();if(!m)return null;const all=[];S.projects.forEach(p=>p.actions.forEach(a=>{if(!a.done)all.push({p,a})}));
+  return all.find(x=>x.a.text.toLowerCase().includes(m))||all.map(x=>({x,s:m.split(/\s+/).filter(w=>w.length>2&&x.a.text.toLowerCase().includes(w)).length})).sort((a,b)=>b.s-a.s).find(o=>o.s>=2)?.x||null}
+async function jApply(actions){
+  const done=[];const before=snap();let sChanged=false,pChanged=false;
+  for(const x of (Array.isArray(actions)?actions:[]).slice(0,8)){if(!x||typeof x!=='object')continue;const ty=String(x.type||'');
+    try{
+      if(ty==='add_task'){const p=jFindProject(x.project)||S.projects.find(p=>p.id===PL.focus[0]);const t=String(x.text||'').trim().slice(0,200);if(!p||!t)continue;p.actions.push({id:uid(),text:t,done:false,due:jDay(x.due),doneAt:0,day:jDay(x.day)});sChanged=true;done.push('Added to '+p.name)}
+      else if(ty==='complete_task'){const f=jFindAction(x.match);if(!f)continue;f.a.done=true;f.a.doneAt=Date.now();sChanged=true;done.push('Ticked off: '+f.a.text)}
+      else if(ty==='plan_task'){const f=jFindAction(x.match),d=jDay(x.day);if(!f||!d)continue;f.a.day=d;sChanged=true;done.push('Planned for '+dayName(d).toLowerCase()+': '+f.a.text)}
+      else if(ty==='capture'){const t=String(x.text||'').trim().slice(0,300);if(!t)continue;S.inbox.unshift({id:uid(),text:t,ts:Date.now()});sChanged=true;done.push('Captured to inbox')}
+      else if(ty==='log_income'){const a=Number(x.amount);if(!(a>0&&a<1e7))continue;PL.income.push({id:uid(),date:today(),amount:a,src:String(x.source||'Logged by Jarvis').slice(0,80)});pChanged=true;done.push('Logged '+money(a))}
+      else if(ty==='open_view'){const v=String(x.view||'');const h={jarvis:'',projects:'#projects',planner:'#planner',stack:'#stack',map:'#map'}[v];if(h!==undefined)setTimeout(()=>{location.hash=h},900)}
+      else if(ty==='run_sync'){const t=(TRG||[]).find(t=>/second brain sync/i.test(t.name));if(t&&mcp){await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:t.id});done.push('Sync started')}}
+    }catch(e){}}
+  if(pChanged){savePlan()}
+  const msg=done.length+(done.length===1?' change':' changes')+' by Jarvis';
+  if(sChanged)commit(msg,before);else if(pChanged){render();toast(msg)}
+  return done}
+async function jAsk(text){
+  text=String(text||'').trim();if(!text||jBusy)return;jPush('you',text);$('j-in').value='';jBase='';
+  if(!JS){const t=text.replace(/^(capture|note|remember)\s*:?\s*/i,'');S.inbox.unshift({id:uid(),text:t,ts:Date.now()});commit('Captured to inbox');jPush('ai','My link to Claude is not available here, so I put that in your inbox. Open the dashboard in Claude to talk properly.');return}
+  jBusy=true;jCtl=new AbortController();$('j-send').textContent='Stop';jStatus('Thinking…');
+  const hist=JLOG.filter(m=>m.who!=='sys').slice(-9,-1).map(m=>({role:m.who==='you'?'user':'assistant',content:m.text}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  const turns=[{role:'user',content:JRULES},...hist,{role:'user',content:'Context right now:\n'+jContext().slice(0,24000)+'\n\nNoor says: '+text}];
+  try{
+    const out=await JS.json(turns,{modelTier:'quick',cache:false,signal:jCtl.signal});
+    const say=String(out&&out.say||'').trim()||'Done.';
+    const done=await jApply(out&&out.actions);
+    jPush('ai',say);if(done.length)jPush('sys',done.join(' · '));
+    jStatus(JT?(jVoice?'Speaking…':'Ready'):'Ready');
+    if(JT&&jVoice){JT.speak(say.slice(0,1900),{voice:$('j-vsel').value,language:'en-GB'}).catch(()=>{}).finally(()=>jStatus('Ready'))}
+  }catch(e){const c=e&&e.code;
+    if(c==='cancelled')jStatus('Stopped');
+    else if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'){JS=null;jPush('ai','I need your permission to use Claude for that. Allow it when the dashboard asks, then try again.');jStatus('Offline')}
+    else if(c==='rate_limited'){jPush('ai','Your Claude usage limit is busy right now. Give it a minute and ask again.');jStatus('Rate limited')}
+    else if(c==='invalid_json'){jPush('ai',(e.text||'I lost my train of thought there.').slice(0,600));jStatus('Ready')}
+    else{jPush('ai','Something went wrong on my side. Try that again in a moment.');jStatus('Error')}}
+  jBusy=false;$('j-send').textContent='Send';renderJarvis()}
+function jBriefingText(){const k=jStats();const pr=jPriorities().slice(0,3).map(x=>x.a.text);const h=new Date().getHours();
+  return`${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}, Noor. ${SN&&SN.summary?SN.summary+' ':''}`+(pr.length?`Your top priorities: ${pr.join('; ')}. `:'')+
+  `You've earned ${money(k.e)} toward your million, with ${money(BD?BD.pipe:0)} in the pipeline. `+(k.secHi?`${k.secHi} security fixes need you today. `:'')+(k.bad?`${k.bad} automation reported a problem. `:'All automations are healthy.')}
+document.addEventListener('submit',e=>{if(e.target.id!=='j-form')return;e.preventDefault();if(jBusy){jCtl&&jCtl.abort();return}jAsk($('j-in').value)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='j-speak'){const t=jBriefingText();if(JT){JT.speak(t,{voice:$('j-vsel').value,language:'en-GB'}).catch(()=>{jPush('ai',t)})}else jPush('ai',t)}
+  if(b.id==='j-voice'){jVoice=!jVoice;b.setAttribute('aria-pressed',String(jVoice));b.textContent=jVoice?'Voice on':'Voice off';try{localStorage.setItem(LS+'-jvoice',jVoice?'on':'off')}catch(e){}if(!jVoice&&JT)JT.stop().catch(()=>{})}
+  if(b.id==='j-clear'){JLOG=[];jSave();jRender()}
+  if(b.id==='j-sync'){const t=(TRG||[]).find(t=>/second brain sync/i.test(t.name));if(t)runTrigger(t.id,b);else toast('Open in Claude to run the sync')}
+  if(b.id==='j-mic'){if(!JD){toast('Voice input works in Chrome or the Claude desktop app');return}
+    if(JD.active()){JD.stop().catch(()=>{})}else{jBase=$('j-in').value;JD.start({language:'en-GB'}).catch(err=>{const c=err&&err.code;if(c==='unavailable')JD.start().catch(()=>{});else if(c==='not_granted')toast('Microphone not allowed for this page')})}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&view==='jarvis'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();$('j-in').focus()}});
+$('j-vsel').addEventListener('change',e=>{try{localStorage.setItem(LS+'-jvsel',e.target.value)}catch(x){}});
+try{const v=localStorage.getItem(LS+'-jvsel');if(v)$('j-vsel').value=v}catch(e){}
+$('j-voice').setAttribute('aria-pressed',String(jVoice));$('j-voice').textContent=jVoice?'Voice on':'Voice off';
+jRO.observe($('j-svg'));
+setInterval(()=>{const c=document.getElementById('j-clock');if(c)c.textContent=hhmm(new Date())},15000);
+(async()=>{
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  [JS,JT,JD]=await Promise.all([use('sample'),use('tts'),use('dictation')]);
+  if(JD){JD.onPartial(({text})=>{$('j-in').value=(jBase+' '+text).trim()});JD.onFinal(({text})=>{jBase=(jBase+text).trim();$('j-in').value=jBase});
+    JD.onState(({state,reason})=>{const m=$('j-mic');m.classList.toggle('on',state!=='idle');jStatus(state==='listening'?'Listening… tap the mic again to send':state==='idle'?'Ready':'…');
+      if(state==='idle'&&(reason==='stopped'||reason==='viewer_stopped')&&$('j-in').value.trim())jAsk($('j-in').value)})}
+  else{$('j-mic').title='Voice input works in Chrome or the Claude desktop app'}
+  if(JT){JT.onState(({state})=>{if(state==='speaking')jStatus('Speaking…');else if(state==='idle'&&!jBusy)jStatus('Ready')})}
+  jStatus(JS?'Ready':'Offline: open in Claude to talk to Jarvis');renderJarvis();
+})();
+
 // overview link + boot
 document.querySelector('.tabs')&&route();
 climbRO.observe($('pl-svg'));wireRO.observe($('map'));
@@ -893,7 +1163,7 @@ render();renderSnap();
   planRef=db.doc('brain/plan');
   planRef.onSnapshot(s=>{if(s.metadata.hasPendingWrites||pDirty||pWriting)return;if(s.exists){PL=cleanPlan(s.data());try{localStorage.setItem(LS+'-plan',JSON.stringify(PL))}catch(e){}render();renderPlan();drawClimb();renderStack();watchSheet()}},()=>{planRef=null});
   db.doc('brain/stack').onSnapshot(s=>{STK=s.exists?s.data():null;renderStack();renderMap()},()=>{});
-  db.doc('brain/security').onSnapshot(s=>{SEC=s.exists?s.data():null;renderStack()},()=>{});
+  db.doc('brain/security').onSnapshot(s=>{SEC=s.exists?s.data():null;renderStack();if(view==='jarvis')renderJarvis()},()=>{});
   db.doc('brain/snapshot').onSnapshot(s=>{if(!s.metadata.fromCache)live=true;SN=s.exists?s.data():null;renderSnap()},()=>{live=false;renderSnap()});
   const timer=setTimeout(()=>{if(!remoteOk)setSync(false,'Can’t reach your account yet; showing the copy in this browser.')},10000);
   ref.onSnapshot(s=>{
